@@ -1,0 +1,2148 @@
+{
+    "input_statements":  20,
+    "live":  {
+                 "extraction_model":  "qwen2.5:1.5b",
+                 "embedding_model":  "bge-m3",
+                 "worker_timeout_seconds":  90,
+                 "result":  {
+                                "attempts":  5,
+                                "clusters":  [
+
+                                             ],
+                                "elapsed_seconds":  465,
+                                "embeddings":  0,
+                                "entry":  {
+                                              "id":  "e5e6380d-382a-4b90-9fd8-37145cea07a1",
+                                              "content":  "Утренняя прогулка помогает мне проснуться. После десяти минут ходьбы я чувствую бодрость. Завтра я пройдусь до завтрака. В парке по утрам мало людей.\n\nЯ боюсь опоздать с рабочим отчётом. На черновик отчёта ушло два часа. Я отправлю отчёт в четверг. Стоит разделить отчёт на короткие главы.\n\nУ меня на балконе распустился базилик. Базилику, похоже, не хватает света. Я переставлю горшок на солнечное окно. Как часто нужно поливать базилик?\n\nЯ хочу научиться играть на гитаре. Вчера я разучил два аккорда. Меня радует звучание гитары. Я выделю на занятия пятнадцать минут после ужина.\n\nЯ удивился росту расходов на продукты. На прошлой неделе я трижды заказал доставку. Я попробую составлять список покупок. Список покупок, вероятно, сократит лишние траты.",
+                                              "status":  "pending",
+                                              "version":  1,
+                                              "created_at":  "2026-12-10T09:59:36.2827229Z",
+                                              "updated_at":  "2026-12-10T09:59:36.2827229Z"
+                                          },
+                                "graph":  {
+                                              "nodes":  [
+
+                                                        ],
+                                              "edges":  [
+
+                                                        ]
+                                          },
+                                "http_status":  201,
+                                "job_status":  "failed",
+                                "last_error":  "Ollama extraction request: Post \"http://127.0.0.1:11434/api/chat\": context deadline exceeded",
+                                "memberships":  0,
+                                "relations":  0,
+                                "thoughts":  [
+
+                                             ]
+                            }
+             },
+    "control":  {
+                    "provider":  "deterministic Ollama protocol fixture",
+                    "source_spans_matched":  20,
+                    "result":  {
+                                   "attempts":  1,
+                                   "clusters":  [
+                                                    {
+                                                        "id":  "93952ea7-aa98-41b3-8cf8-1d806815fc88",
+                                                        "user_id":  "9cd908bf-2ed1-4c10-bd63-374f8504dc62",
+                                                        "title":  "Расходы на продукты",
+                                                        "description":  "Мысли на тему «Расходы на продукты».",
+                                                        "centroid":  [
+                                                                         0,
+                                                                         0,
+                                                                         0,
+                                                                         0,
+                                                                         1
+                                                                     ],
+                                                        "importance":  0.5,
+                                                        "created_at":  "2026-12-10T13:02:43.196717+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:43.196717+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "802b7e68-bb12-4a0e-858f-228f35fdd28a",
+                                                        "user_id":  "9cd908bf-2ed1-4c10-bd63-374f8504dc62",
+                                                        "title":  "Игра на гитаре",
+                                                        "description":  "Мысли на тему «Игра на гитаре».",
+                                                        "centroid":  [
+                                                                         0,
+                                                                         0,
+                                                                         0,
+                                                                         1,
+                                                                         0
+                                                                     ],
+                                                        "importance":  0.5,
+                                                        "created_at":  "2026-12-10T13:02:43.191221+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:43.191221+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "544b2331-6bc7-4167-a64d-a172addcfb36",
+                                                        "user_id":  "9cd908bf-2ed1-4c10-bd63-374f8504dc62",
+                                                        "title":  "Базилик",
+                                                        "description":  "Мысли на тему «Базилик».",
+                                                        "centroid":  [
+                                                                         0,
+                                                                         0,
+                                                                         1,
+                                                                         0,
+                                                                         0
+                                                                     ],
+                                                        "importance":  0.5,
+                                                        "created_at":  "2026-12-10T13:02:43.186013+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:43.186013+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "a0fbd17b-e850-4fbe-b694-dbc814c3fbc4",
+                                                        "user_id":  "9cd908bf-2ed1-4c10-bd63-374f8504dc62",
+                                                        "title":  "Рабочий отчёт",
+                                                        "description":  "Мысли на тему «Рабочий отчёт».",
+                                                        "centroid":  [
+                                                                         0,
+                                                                         1,
+                                                                         0,
+                                                                         0,
+                                                                         0
+                                                                     ],
+                                                        "importance":  0.5,
+                                                        "created_at":  "2026-12-10T13:02:43.180617+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:43.180617+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "23ac70bf-a7f1-4500-b874-707c83cce5df",
+                                                        "user_id":  "9cd908bf-2ed1-4c10-bd63-374f8504dc62",
+                                                        "title":  "Утренние прогулки",
+                                                        "description":  "Мысли на тему «Утренние прогулки».",
+                                                        "centroid":  [
+                                                                         1,
+                                                                         0,
+                                                                         0,
+                                                                         0,
+                                                                         0
+                                                                     ],
+                                                        "importance":  0.5,
+                                                        "created_at":  "2026-12-10T13:02:43.174626+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:43.174626+03:00"
+                                                    }
+                                                ],
+                                   "elapsed_seconds":  0,
+                                   "embeddings":  20,
+                                   "entry":  {
+                                                 "id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                 "content":  "Утренняя прогулка помогает мне проснуться. После десяти минут ходьбы я чувствую бодрость. Завтра я пройдусь до завтрака. В парке по утрам мало людей.\n\nЯ боюсь опоздать с рабочим отчётом. На черновик отчёта ушло два часа. Я отправлю отчёт в четверг. Стоит разделить отчёт на короткие главы.\n\nУ меня на балконе распустился базилик. Базилику, похоже, не хватает света. Я переставлю горшок на солнечное окно. Как часто нужно поливать базилик?\n\nЯ хочу научиться играть на гитаре. Вчера я разучил два аккорда. Меня радует звучание гитары. Я выделю на занятия пятнадцать минут после ужина.\n\nЯ удивился росту расходов на продукты. На прошлой неделе я трижды заказал доставку. Я попробую составлять список покупок. Список покупок, вероятно, сократит лишние траты.",
+                                                 "status":  "pending",
+                                                 "version":  1,
+                                                 "created_at":  "2026-12-10T10:02:42.7892963Z",
+                                                 "updated_at":  "2026-12-10T10:02:42.7892963Z"
+                                             },
+                                   "graph":  {
+                                                 "nodes":  [
+                                                               {
+                                                                   "id":  "14925203-db6b-4904-8834-2c39486b072a",
+                                                                   "type":  "thought",
+                                                                   "title":  "Три заказа доставки",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "93952ea7-aa98-41b3-8cf8-1d806815fc88"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  540,
+                                                                                    "y":  900
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "1e2300fa-a40f-473c-b756-30fd5bbc21f0",
+                                                                   "type":  "thought",
+                                                                   "title":  "Занятия после ужина",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "802b7e68-bb12-4a0e-858f-228f35fdd28a"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  0,
+                                                                                    "y":  900
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "23ccc3e5-ee2a-4ba8-bbf4-732fee675884",
+                                                                   "type":  "thought",
+                                                                   "title":  "Бодрость после ходьбы",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "23ac70bf-a7f1-4500-b874-707c83cce5df"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  0,
+                                                                                    "y":  180
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "2d701208-8411-4ae8-83be-bd7c91c9685f",
+                                                                   "type":  "thought",
+                                                                   "title":  "Солнечное окно",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "544b2331-6bc7-4167-a64d-a172addcfb36"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  1080,
+                                                                                    "y":  180
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "34fa8e3c-60f4-4af7-89d1-44911e4d3330",
+                                                                   "type":  "thought",
+                                                                   "title":  "Два аккорда",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "802b7e68-bb12-4a0e-858f-228f35fdd28a"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  180,
+                                                                                    "y":  900
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "4b7eece8-9551-4116-b3c1-02427c5677ac",
+                                                                   "type":  "thought",
+                                                                   "title":  "Удивление расходами",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "93952ea7-aa98-41b3-8cf8-1d806815fc88"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  720,
+                                                                                    "y":  900
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "4c7d5ea4-f3d7-47b5-b54c-3dc7ae87faed",
+                                                                   "type":  "thought",
+                                                                   "title":  "Прогулка до завтрака",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "23ac70bf-a7f1-4500-b874-707c83cce5df"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  180,
+                                                                                    "y":  180
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "4d5192f9-16ba-4e20-8e0f-1c7341a62089",
+                                                                   "type":  "thought",
+                                                                   "title":  "Отправка отчёта в четверг",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "a0fbd17b-e850-4fbe-b694-dbc814c3fbc4"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  540,
+                                                                                    "y":  180
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "51c4db89-4b53-4843-9dce-9d62b798ed35",
+                                                                   "type":  "thought",
+                                                                   "title":  "Черновик за два часа",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "a0fbd17b-e850-4fbe-b694-dbc814c3fbc4"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  720,
+                                                                                    "y":  180
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "680723ef-cf0d-4be6-971f-ed56852eadda",
+                                                                   "type":  "thought",
+                                                                   "title":  "Недостаток света",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "544b2331-6bc7-4167-a64d-a172addcfb36"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  1260,
+                                                                                    "y":  180
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "6d6ce115-204a-4421-a230-fbe9c5eb0a4f",
+                                                                   "type":  "thought",
+                                                                   "title":  "Меньше лишних трат",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "93952ea7-aa98-41b3-8cf8-1d806815fc88"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  540,
+                                                                                    "y":  1080
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "7250b63a-949d-46dc-a3ab-3657f86defdb",
+                                                                   "type":  "thought",
+                                                                   "title":  "Частота полива",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "544b2331-6bc7-4167-a64d-a172addcfb36"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  1080,
+                                                                                    "y":  360
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "7fae56f9-556f-4013-a993-38e651847c72",
+                                                                   "type":  "thought",
+                                                                   "title":  "Утренний парк",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "23ac70bf-a7f1-4500-b874-707c83cce5df"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  0,
+                                                                                    "y":  360
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "8a218718-1188-4319-8b7f-1b47075a3b92",
+                                                                   "type":  "thought",
+                                                                   "title":  "Короткие главы отчёта",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "a0fbd17b-e850-4fbe-b694-dbc814c3fbc4"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  540,
+                                                                                    "y":  360
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "a269a540-7d65-411a-b212-e85f1b975239",
+                                                                   "type":  "thought",
+                                                                   "title":  "Радость от звучания",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "802b7e68-bb12-4a0e-858f-228f35fdd28a"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  0,
+                                                                                    "y":  1080
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "a8d4f13f-e042-42fa-bfc1-992e3394332a",
+                                                                   "type":  "thought",
+                                                                   "title":  "Пробуждение на прогулке",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "23ac70bf-a7f1-4500-b874-707c83cce5df"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  180,
+                                                                                    "y":  360
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "a902cb73-8962-4a09-bd0f-869d27246a92",
+                                                                   "type":  "thought",
+                                                                   "title":  "Тревога за отчёт",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "a0fbd17b-e850-4fbe-b694-dbc814c3fbc4"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  720,
+                                                                                    "y":  360
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "b3b441ec-0518-43a4-9a12-6775478ed485",
+                                                                   "type":  "thought",
+                                                                   "title":  "Хочу играть на гитаре",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "802b7e68-bb12-4a0e-858f-228f35fdd28a"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  180,
+                                                                                    "y":  1080
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "df3c742a-1aef-4afe-b180-e55e974dfd79",
+                                                                   "type":  "thought",
+                                                                   "title":  "Базилик на балконе",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "544b2331-6bc7-4167-a64d-a172addcfb36"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  1260,
+                                                                                    "y":  360
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "ee2ebbc6-6500-4f3f-9077-f8dcff6a28fe",
+                                                                   "type":  "thought",
+                                                                   "title":  "Список покупок",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+                                                                                       "93952ea7-aa98-41b3-8cf8-1d806815fc88"
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  720,
+                                                                                    "y":  1080
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "23ac70bf-a7f1-4500-b874-707c83cce5df",
+                                                                   "type":  "cluster",
+                                                                   "title":  "Утренние прогулки",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  90,
+                                                                                    "y":  0
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "a0fbd17b-e850-4fbe-b694-dbc814c3fbc4",
+                                                                   "type":  "cluster",
+                                                                   "title":  "Рабочий отчёт",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  630,
+                                                                                    "y":  0
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "544b2331-6bc7-4167-a64d-a172addcfb36",
+                                                                   "type":  "cluster",
+                                                                   "title":  "Базилик",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  1170,
+                                                                                    "y":  0
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "802b7e68-bb12-4a0e-858f-228f35fdd28a",
+                                                                   "type":  "cluster",
+                                                                   "title":  "Игра на гитаре",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  90,
+                                                                                    "y":  720
+                                                                                },
+                                                                   "pinned":  false
+                                                               },
+                                                               {
+                                                                   "id":  "93952ea7-aa98-41b3-8cf8-1d806815fc88",
+                                                                   "type":  "cluster",
+                                                                   "title":  "Расходы на продукты",
+                                                                   "importance":  0.5,
+                                                                   "cluster_ids":  [
+
+                                                                                   ],
+                                                                   "position":  {
+                                                                                    "x":  630,
+                                                                                    "y":  720
+                                                                                },
+                                                                   "pinned":  false
+                                                               }
+                                                           ],
+                                                 "edges":  [
+                                                               {
+                                                                   "id":  "membership:23ac70bf-a7f1-4500-b874-707c83cce5df:23ccc3e5-ee2a-4ba8-bbf4-732fee675884",
+                                                                   "source_id":  "23ccc3e5-ee2a-4ba8-bbf4-732fee675884",
+                                                                   "target_id":  "23ac70bf-a7f1-4500-b874-707c83cce5df",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:23ac70bf-a7f1-4500-b874-707c83cce5df:4c7d5ea4-f3d7-47b5-b54c-3dc7ae87faed",
+                                                                   "source_id":  "4c7d5ea4-f3d7-47b5-b54c-3dc7ae87faed",
+                                                                   "target_id":  "23ac70bf-a7f1-4500-b874-707c83cce5df",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:23ac70bf-a7f1-4500-b874-707c83cce5df:7fae56f9-556f-4013-a993-38e651847c72",
+                                                                   "source_id":  "7fae56f9-556f-4013-a993-38e651847c72",
+                                                                   "target_id":  "23ac70bf-a7f1-4500-b874-707c83cce5df",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:23ac70bf-a7f1-4500-b874-707c83cce5df:a8d4f13f-e042-42fa-bfc1-992e3394332a",
+                                                                   "source_id":  "a8d4f13f-e042-42fa-bfc1-992e3394332a",
+                                                                   "target_id":  "23ac70bf-a7f1-4500-b874-707c83cce5df",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:544b2331-6bc7-4167-a64d-a172addcfb36:2d701208-8411-4ae8-83be-bd7c91c9685f",
+                                                                   "source_id":  "2d701208-8411-4ae8-83be-bd7c91c9685f",
+                                                                   "target_id":  "544b2331-6bc7-4167-a64d-a172addcfb36",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:544b2331-6bc7-4167-a64d-a172addcfb36:680723ef-cf0d-4be6-971f-ed56852eadda",
+                                                                   "source_id":  "680723ef-cf0d-4be6-971f-ed56852eadda",
+                                                                   "target_id":  "544b2331-6bc7-4167-a64d-a172addcfb36",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:544b2331-6bc7-4167-a64d-a172addcfb36:7250b63a-949d-46dc-a3ab-3657f86defdb",
+                                                                   "source_id":  "7250b63a-949d-46dc-a3ab-3657f86defdb",
+                                                                   "target_id":  "544b2331-6bc7-4167-a64d-a172addcfb36",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:544b2331-6bc7-4167-a64d-a172addcfb36:df3c742a-1aef-4afe-b180-e55e974dfd79",
+                                                                   "source_id":  "df3c742a-1aef-4afe-b180-e55e974dfd79",
+                                                                   "target_id":  "544b2331-6bc7-4167-a64d-a172addcfb36",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:802b7e68-bb12-4a0e-858f-228f35fdd28a:1e2300fa-a40f-473c-b756-30fd5bbc21f0",
+                                                                   "source_id":  "1e2300fa-a40f-473c-b756-30fd5bbc21f0",
+                                                                   "target_id":  "802b7e68-bb12-4a0e-858f-228f35fdd28a",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:802b7e68-bb12-4a0e-858f-228f35fdd28a:34fa8e3c-60f4-4af7-89d1-44911e4d3330",
+                                                                   "source_id":  "34fa8e3c-60f4-4af7-89d1-44911e4d3330",
+                                                                   "target_id":  "802b7e68-bb12-4a0e-858f-228f35fdd28a",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:802b7e68-bb12-4a0e-858f-228f35fdd28a:a269a540-7d65-411a-b212-e85f1b975239",
+                                                                   "source_id":  "a269a540-7d65-411a-b212-e85f1b975239",
+                                                                   "target_id":  "802b7e68-bb12-4a0e-858f-228f35fdd28a",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:802b7e68-bb12-4a0e-858f-228f35fdd28a:b3b441ec-0518-43a4-9a12-6775478ed485",
+                                                                   "source_id":  "b3b441ec-0518-43a4-9a12-6775478ed485",
+                                                                   "target_id":  "802b7e68-bb12-4a0e-858f-228f35fdd28a",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:93952ea7-aa98-41b3-8cf8-1d806815fc88:14925203-db6b-4904-8834-2c39486b072a",
+                                                                   "source_id":  "14925203-db6b-4904-8834-2c39486b072a",
+                                                                   "target_id":  "93952ea7-aa98-41b3-8cf8-1d806815fc88",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:93952ea7-aa98-41b3-8cf8-1d806815fc88:4b7eece8-9551-4116-b3c1-02427c5677ac",
+                                                                   "source_id":  "4b7eece8-9551-4116-b3c1-02427c5677ac",
+                                                                   "target_id":  "93952ea7-aa98-41b3-8cf8-1d806815fc88",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:93952ea7-aa98-41b3-8cf8-1d806815fc88:6d6ce115-204a-4421-a230-fbe9c5eb0a4f",
+                                                                   "source_id":  "6d6ce115-204a-4421-a230-fbe9c5eb0a4f",
+                                                                   "target_id":  "93952ea7-aa98-41b3-8cf8-1d806815fc88",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:93952ea7-aa98-41b3-8cf8-1d806815fc88:ee2ebbc6-6500-4f3f-9077-f8dcff6a28fe",
+                                                                   "source_id":  "ee2ebbc6-6500-4f3f-9077-f8dcff6a28fe",
+                                                                   "target_id":  "93952ea7-aa98-41b3-8cf8-1d806815fc88",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:a0fbd17b-e850-4fbe-b694-dbc814c3fbc4:4d5192f9-16ba-4e20-8e0f-1c7341a62089",
+                                                                   "source_id":  "4d5192f9-16ba-4e20-8e0f-1c7341a62089",
+                                                                   "target_id":  "a0fbd17b-e850-4fbe-b694-dbc814c3fbc4",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:a0fbd17b-e850-4fbe-b694-dbc814c3fbc4:51c4db89-4b53-4843-9dce-9d62b798ed35",
+                                                                   "source_id":  "51c4db89-4b53-4843-9dce-9d62b798ed35",
+                                                                   "target_id":  "a0fbd17b-e850-4fbe-b694-dbc814c3fbc4",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:a0fbd17b-e850-4fbe-b694-dbc814c3fbc4:8a218718-1188-4319-8b7f-1b47075a3b92",
+                                                                   "source_id":  "8a218718-1188-4319-8b7f-1b47075a3b92",
+                                                                   "target_id":  "a0fbd17b-e850-4fbe-b694-dbc814c3fbc4",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "membership:a0fbd17b-e850-4fbe-b694-dbc814c3fbc4:a902cb73-8962-4a09-bd0f-869d27246a92",
+                                                                   "source_id":  "a902cb73-8962-4a09-bd0f-869d27246a92",
+                                                                   "target_id":  "a0fbd17b-e850-4fbe-b694-dbc814c3fbc4",
+                                                                   "type":  "membership",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "07e2889e-2cc9-4c78-969e-bb5a59393e13",
+                                                                   "source_id":  "4c7d5ea4-f3d7-47b5-b54c-3dc7ae87faed",
+                                                                   "target_id":  "a8d4f13f-e042-42fa-bfc1-992e3394332a",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "098793ff-6d3f-4486-9d66-f0211d6eb8c2",
+                                                                   "source_id":  "680723ef-cf0d-4be6-971f-ed56852eadda",
+                                                                   "target_id":  "7250b63a-949d-46dc-a3ab-3657f86defdb",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "10b39084-6e39-401f-9674-1b6310b718af",
+                                                                   "source_id":  "8a218718-1188-4319-8b7f-1b47075a3b92",
+                                                                   "target_id":  "a902cb73-8962-4a09-bd0f-869d27246a92",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "169b96c3-4d38-4690-905b-652bd5ecb77d",
+                                                                   "source_id":  "4b7eece8-9551-4116-b3c1-02427c5677ac",
+                                                                   "target_id":  "ee2ebbc6-6500-4f3f-9077-f8dcff6a28fe",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "190b40ff-7ede-4e0b-ac57-c8fc8fd9184c",
+                                                                   "source_id":  "34fa8e3c-60f4-4af7-89d1-44911e4d3330",
+                                                                   "target_id":  "a269a540-7d65-411a-b212-e85f1b975239",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "1c1a84ef-e209-473e-ac36-b0173ce390c0",
+                                                                   "source_id":  "23ccc3e5-ee2a-4ba8-bbf4-732fee675884",
+                                                                   "target_id":  "4c7d5ea4-f3d7-47b5-b54c-3dc7ae87faed",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "2a120241-629e-4638-9690-97dcd9c76f1a",
+                                                                   "source_id":  "23ccc3e5-ee2a-4ba8-bbf4-732fee675884",
+                                                                   "target_id":  "a8d4f13f-e042-42fa-bfc1-992e3394332a",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "34e74609-5a63-4eec-b2c7-68eaa6435759",
+                                                                   "source_id":  "14925203-db6b-4904-8834-2c39486b072a",
+                                                                   "target_id":  "ee2ebbc6-6500-4f3f-9077-f8dcff6a28fe",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "47f15aea-59ee-450c-b811-85586984a50b",
+                                                                   "source_id":  "680723ef-cf0d-4be6-971f-ed56852eadda",
+                                                                   "target_id":  "df3c742a-1aef-4afe-b180-e55e974dfd79",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "4a850f08-b69d-4d37-834a-c4a9191cd541",
+                                                                   "source_id":  "4b7eece8-9551-4116-b3c1-02427c5677ac",
+                                                                   "target_id":  "6d6ce115-204a-4421-a230-fbe9c5eb0a4f",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "4c8c2c69-41e5-4091-91ed-e77e7ff4d833",
+                                                                   "source_id":  "51c4db89-4b53-4843-9dce-9d62b798ed35",
+                                                                   "target_id":  "8a218718-1188-4319-8b7f-1b47075a3b92",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "572ac87f-dc8e-4b0a-b294-ef51977bc967",
+                                                                   "source_id":  "34fa8e3c-60f4-4af7-89d1-44911e4d3330",
+                                                                   "target_id":  "b3b441ec-0518-43a4-9a12-6775478ed485",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "5a5f1e7a-0281-43af-b422-08e98d7c19d7",
+                                                                   "source_id":  "a269a540-7d65-411a-b212-e85f1b975239",
+                                                                   "target_id":  "b3b441ec-0518-43a4-9a12-6775478ed485",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "68becf33-306d-42df-8ebb-a327d33edbf4",
+                                                                   "source_id":  "14925203-db6b-4904-8834-2c39486b072a",
+                                                                   "target_id":  "4b7eece8-9551-4116-b3c1-02427c5677ac",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "6b63ee73-9c0c-4433-bf7f-521c537fd18c",
+                                                                   "source_id":  "7fae56f9-556f-4013-a993-38e651847c72",
+                                                                   "target_id":  "a8d4f13f-e042-42fa-bfc1-992e3394332a",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "6e930cdc-e269-417a-8855-7816c9953d25",
+                                                                   "source_id":  "1e2300fa-a40f-473c-b756-30fd5bbc21f0",
+                                                                   "target_id":  "34fa8e3c-60f4-4af7-89d1-44911e4d3330",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "78b271ec-e831-4f41-befa-8952974696ff",
+                                                                   "source_id":  "2d701208-8411-4ae8-83be-bd7c91c9685f",
+                                                                   "target_id":  "7250b63a-949d-46dc-a3ab-3657f86defdb",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "854f92d7-9213-42a7-8295-10d8854f778b",
+                                                                   "source_id":  "23ccc3e5-ee2a-4ba8-bbf4-732fee675884",
+                                                                   "target_id":  "7fae56f9-556f-4013-a993-38e651847c72",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "86e59cad-bd78-47a4-ad32-d4b544c4f57b",
+                                                                   "source_id":  "14925203-db6b-4904-8834-2c39486b072a",
+                                                                   "target_id":  "6d6ce115-204a-4421-a230-fbe9c5eb0a4f",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "8b8374e5-0a9a-42b4-9018-57086f8956a7",
+                                                                   "source_id":  "2d701208-8411-4ae8-83be-bd7c91c9685f",
+                                                                   "target_id":  "df3c742a-1aef-4afe-b180-e55e974dfd79",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "97cba3e0-0b46-44c1-a5e7-7d71780d17bd",
+                                                                   "source_id":  "2d701208-8411-4ae8-83be-bd7c91c9685f",
+                                                                   "target_id":  "680723ef-cf0d-4be6-971f-ed56852eadda",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "9d867ca6-557e-4b3e-86b1-57213816c516",
+                                                                   "source_id":  "4d5192f9-16ba-4e20-8e0f-1c7341a62089",
+                                                                   "target_id":  "8a218718-1188-4319-8b7f-1b47075a3b92",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "a9bdb37f-4a39-41f5-bfb2-df079ed7e3bb",
+                                                                   "source_id":  "51c4db89-4b53-4843-9dce-9d62b798ed35",
+                                                                   "target_id":  "a902cb73-8962-4a09-bd0f-869d27246a92",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "b20de136-9b2e-427a-98aa-7912816fe9ac",
+                                                                   "source_id":  "4d5192f9-16ba-4e20-8e0f-1c7341a62089",
+                                                                   "target_id":  "51c4db89-4b53-4843-9dce-9d62b798ed35",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "b9370159-b6b3-4236-8cc9-5cd8e79ef3cd",
+                                                                   "source_id":  "4d5192f9-16ba-4e20-8e0f-1c7341a62089",
+                                                                   "target_id":  "a902cb73-8962-4a09-bd0f-869d27246a92",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "cf128a32-3002-43cf-b065-317fce569a12",
+                                                                   "source_id":  "4c7d5ea4-f3d7-47b5-b54c-3dc7ae87faed",
+                                                                   "target_id":  "7fae56f9-556f-4013-a993-38e651847c72",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "da1bf5f1-037c-48aa-bec7-c229e41fb0c4",
+                                                                   "source_id":  "1e2300fa-a40f-473c-b756-30fd5bbc21f0",
+                                                                   "target_id":  "b3b441ec-0518-43a4-9a12-6775478ed485",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "e8fcd3cb-cbbd-43e7-89c8-925b2f66eba5",
+                                                                   "source_id":  "1e2300fa-a40f-473c-b756-30fd5bbc21f0",
+                                                                   "target_id":  "a269a540-7d65-411a-b212-e85f1b975239",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "f7f9692d-58f8-4dc7-8f87-03fe630f5989",
+                                                                   "source_id":  "6d6ce115-204a-4421-a230-fbe9c5eb0a4f",
+                                                                   "target_id":  "ee2ebbc6-6500-4f3f-9077-f8dcff6a28fe",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               },
+                                                               {
+                                                                   "id":  "fdb20e65-1f2a-4835-a122-1ff9b59ad3c7",
+                                                                   "source_id":  "7250b63a-949d-46dc-a3ab-3657f86defdb",
+                                                                   "target_id":  "df3c742a-1aef-4afe-b180-e55e974dfd79",
+                                                                   "type":  "relation",
+                                                                   "weight":  1
+                                                               }
+                                                           ]
+                                             },
+                                   "http_status":  201,
+                                   "job_status":  "completed",
+                                   "last_error":  null,
+                                   "memberships":  20,
+                                   "relations":  30,
+                                   "thoughts":  [
+                                                    {
+                                                        "id":  "14925203-db6b-4904-8834-2c39486b072a",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Три заказа доставки",
+                                                        "content":  "На прошлой неделе я трижды заказал доставку.",
+                                                        "type":  "observation",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  623,
+                                                        "source_end":  667,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "1e2300fa-a40f-473c-b756-30fd5bbc21f0",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Занятия после ужина",
+                                                        "content":  "Я выделю на занятия пятнадцать минут после ужина.",
+                                                        "type":  "intention",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  533,
+                                                        "source_end":  582,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "23ccc3e5-ee2a-4ba8-bbf4-732fee675884",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Бодрость после ходьбы",
+                                                        "content":  "После десяти минут ходьбы я чувствую бодрость.",
+                                                        "type":  "emotion",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  43,
+                                                        "source_end":  89,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "2d701208-8411-4ae8-83be-bd7c91c9685f",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Солнечное окно",
+                                                        "content":  "Я переставлю горшок на солнечное окно.",
+                                                        "type":  "intention",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  366,
+                                                        "source_end":  404,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "34fa8e3c-60f4-4af7-89d1-44911e4d3330",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Два аккорда",
+                                                        "content":  "Вчера я разучил два аккорда.",
+                                                        "type":  "observation",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  475,
+                                                        "source_end":  503,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "4b7eece8-9551-4116-b3c1-02427c5677ac",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Удивление расходами",
+                                                        "content":  "Я удивился росту расходов на продукты.",
+                                                        "type":  "emotion",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  584,
+                                                        "source_end":  622,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "4c7d5ea4-f3d7-47b5-b54c-3dc7ae87faed",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Прогулка до завтрака",
+                                                        "content":  "Завтра я пройдусь до завтрака.",
+                                                        "type":  "intention",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  90,
+                                                        "source_end":  120,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "4d5192f9-16ba-4e20-8e0f-1c7341a62089",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Отправка отчёта в четверг",
+                                                        "content":  "Я отправлю отчёт в четверг.",
+                                                        "type":  "intention",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  221,
+                                                        "source_end":  248,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "51c4db89-4b53-4843-9dce-9d62b798ed35",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Черновик за два часа",
+                                                        "content":  "На черновик отчёта ушло два часа.",
+                                                        "type":  "observation",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  187,
+                                                        "source_end":  220,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "680723ef-cf0d-4be6-971f-ed56852eadda",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Недостаток света",
+                                                        "content":  "Базилику, похоже, не хватает света.",
+                                                        "type":  "hypothesis",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  330,
+                                                        "source_end":  365,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "6d6ce115-204a-4421-a230-fbe9c5eb0a4f",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Меньше лишних трат",
+                                                        "content":  "Список покупок, вероятно, сократит лишние траты.",
+                                                        "type":  "hypothesis",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  706,
+                                                        "source_end":  754,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "7250b63a-949d-46dc-a3ab-3657f86defdb",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Частота полива",
+                                                        "content":  "Как часто нужно поливать базилик?",
+                                                        "type":  "question",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  405,
+                                                        "source_end":  438,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "7fae56f9-556f-4013-a993-38e651847c72",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Утренний парк",
+                                                        "content":  "В парке по утрам мало людей.",
+                                                        "type":  "observation",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  121,
+                                                        "source_end":  149,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "8a218718-1188-4319-8b7f-1b47075a3b92",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Короткие главы отчёта",
+                                                        "content":  "Стоит разделить отчёт на короткие главы.",
+                                                        "type":  "idea",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  249,
+                                                        "source_end":  289,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "a269a540-7d65-411a-b212-e85f1b975239",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Радость от звучания",
+                                                        "content":  "Меня радует звучание гитары.",
+                                                        "type":  "emotion",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  504,
+                                                        "source_end":  532,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "a8d4f13f-e042-42fa-bfc1-992e3394332a",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Пробуждение на прогулке",
+                                                        "content":  "Утренняя прогулка помогает мне проснуться.",
+                                                        "type":  "belief",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  0,
+                                                        "source_end":  42,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "a902cb73-8962-4a09-bd0f-869d27246a92",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Тревога за отчёт",
+                                                        "content":  "Я боюсь опоздать с рабочим отчётом.",
+                                                        "type":  "emotion",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  151,
+                                                        "source_end":  186,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "b3b441ec-0518-43a4-9a12-6775478ed485",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Хочу играть на гитаре",
+                                                        "content":  "Я хочу научиться играть на гитаре.",
+                                                        "type":  "intention",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  440,
+                                                        "source_end":  474,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "df3c742a-1aef-4afe-b180-e55e974dfd79",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Базилик на балконе",
+                                                        "content":  "У меня на балконе распустился базилик.",
+                                                        "type":  "observation",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  291,
+                                                        "source_end":  329,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    },
+                                                    {
+                                                        "id":  "ee2ebbc6-6500-4f3f-9077-f8dcff6a28fe",
+                                                        "entry_id":  "1c944a1d-6510-4e95-be19-8d94c684bcfa",
+                                                        "title":  "Список покупок",
+                                                        "content":  "Я попробую составлять список покупок.",
+                                                        "type":  "intention",
+                                                        "origin":  "ai",
+                                                        "review_status":  "pending",
+                                                        "importance":  0.5,
+                                                        "source_start":  668,
+                                                        "source_end":  705,
+                                                        "entry_version":  1,
+                                                        "created_at":  "2026-12-10T13:02:42.917095+03:00",
+                                                        "updated_at":  "2026-12-10T13:02:42.917095+03:00"
+                                                    }
+                                                ]
+                               }
+                },
+  "after_fix": {
+    "extraction_model":  "qwen2.5:1.5b",
+    "embedding_model":  "bge-m3",
+    "worker_timeout_seconds":  90,
+    "first_run_max_similarity":  0.6893,
+    "results":  [
+                    {
+                        "attempts":  1,
+                        "clusters":  [
+
+                                     ],
+                        "elapsed_seconds":  8.8208137,
+                        "embeddings":  16,
+                        "entry":  {
+                                      "id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                      "content":  "Утренняя прогулка помогает мне проснуться. После десяти минут ходьбы я чувствую бодрость. Завтра я пройдусь до завтрака. В парке по утрам мало людей.\n\nЯ боюсь опоздать с рабочим отчётом. На черновик отчёта ушло два часа. Я отправлю отчёт в четверг. Стоит разделить отчёт на короткие главы.\n\nУ меня на балконе распустился базилик. Базилику, похоже, не хватает света. Я переставлю горшок на солнечное окно. Как часто нужно поливать базилик?\n\nЯ хочу научиться играть на гитаре. Вчера я разучил два аккорда. Меня радует звучание гитары. Я выделю на занятия пятнадцать минут после ужина.\n\nЯ удивился росту расходов на продукты. На прошлой неделе я трижды заказал доставку. Я попробую составлять список покупок. Список покупок, вероятно, сократит лишние траты.",
+                                      "status":  "pending",
+                                      "version":  1,
+                                      "created_at":  "2026-12-10T10:17:39.8895268Z",
+                                      "updated_at":  "2026-12-10T10:17:39.8895268Z"
+                                  },
+                        "graph":  {
+                                      "nodes":  [
+                                                    {
+                                                        "id":  "0e07a80c-9996-44e5-a5c9-020455889989",
+                                                        "type":  "thought",
+                                                        "title":  "Поливка",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  0,
+                                                                         "y":  0
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "18b4a0e8-a856-481a-8e0d-f993b6b5eb7b",
+                                                        "type":  "thought",
+                                                        "title":  "Утренняя прогулка",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  180,
+                                                                         "y":  0
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "1d47d0ad-dde5-4ddb-b41c-cbe02107a1f9",
+                                                        "type":  "thought",
+                                                        "title":  "Отчёт",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  360,
+                                                                         "y":  0
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "262e5ae5-1ebb-4ce5-8a09-b958a55f4bb8",
+                                                        "type":  "thought",
+                                                        "title":  "Отчёт",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  540,
+                                                                         "y":  0
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "3f02c8e0-d6a3-48b3-93c5-6e91897b4c1a",
+                                                        "type":  "thought",
+                                                        "title":  "Базилик",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  0,
+                                                                         "y":  180
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "40f98643-aeab-4bf5-86af-5d9dffdb2269",
+                                                        "type":  "thought",
+                                                        "title":  "Занятия",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  180,
+                                                                         "y":  180
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "451221e2-6587-4775-95e5-04c681d9541a",
+                                                        "type":  "thought",
+                                                        "title":  "Завтра",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  360,
+                                                                         "y":  180
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "58c787c3-cd87-4edf-88b7-acbe4a0768a9",
+                                                        "type":  "thought",
+                                                        "title":  "Базилик",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  540,
+                                                                         "y":  180
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "5acdb0a9-02f5-424a-9af5-d31ab7b4c2fc",
+                                                        "type":  "thought",
+                                                        "title":  "Бодрость",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  0,
+                                                                         "y":  360
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "722dddec-70ab-451a-b601-3e06452e4cc9",
+                                                        "type":  "thought",
+                                                        "title":  "Рост расходов",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  180,
+                                                                         "y":  360
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "80e710c3-b3ea-42c3-bf6f-1bfd5fc774a6",
+                                                        "type":  "thought",
+                                                        "title":  "Гитара",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  360,
+                                                                         "y":  360
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "90dddfab-e3bb-438d-b75e-caa6c1d37111",
+                                                        "type":  "thought",
+                                                        "title":  "Продукты",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  540,
+                                                                         "y":  360
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "cad3a913-4d5f-4dc6-8d50-39dc6c8c83b8",
+                                                        "type":  "thought",
+                                                        "title":  "Четверг",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  0,
+                                                                         "y":  540
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "d1f0c2f1-7701-49b5-8353-5bbead38e08e",
+                                                        "type":  "thought",
+                                                        "title":  "Список покупок",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  180,
+                                                                         "y":  540
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "d251e37c-ea14-4a42-8275-4c4749203dab",
+                                                        "type":  "thought",
+                                                        "title":  "Гитара",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  360,
+                                                                         "y":  540
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "ef6a5e5f-206d-461e-b549-d606d90ce54f",
+                                                        "type":  "thought",
+                                                        "title":  "Боязнь опоздания",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  540,
+                                                                         "y":  540
+                                                                     },
+                                                        "pinned":  false
+                                                    }
+                                                ],
+                                      "edges":  [
+
+                                                ]
+                                  },
+                        "http_status":  201,
+                        "job_status":  "completed",
+                        "last_error":  null,
+                        "memberships":  0,
+                        "relations":  0,
+                        "thoughts":  [
+                                         {
+                                             "id":  "0e07a80c-9996-44e5-a5c9-020455889989",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Поливка",
+                                             "content":  "Как часто нужно поливать базилик?",
+                                             "type":  "question",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  405,
+                                             "source_end":  438,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "18b4a0e8-a856-481a-8e0d-f993b6b5eb7b",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Утренняя прогулка",
+                                             "content":  "Утренняя прогулка помогает мне проснуться.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  0,
+                                             "source_end":  41,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "1d47d0ad-dde5-4ddb-b41c-cbe02107a1f9",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Отчёт",
+                                             "content":  "В парке по утрам мало людей.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  121,
+                                             "source_end":  148,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "262e5ae5-1ebb-4ce5-8a09-b958a55f4bb8",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Отчёт",
+                                             "content":  "Я отправлю отчёт в четверг.",
+                                             "type":  "intention",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  221,
+                                             "source_end":  247,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "3f02c8e0-d6a3-48b3-93c5-6e91897b4c1a",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Базилик",
+                                             "content":  "У меня на балконе распустился базилик.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  291,
+                                             "source_end":  328,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "40f98643-aeab-4bf5-86af-5d9dffdb2269",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Занятия",
+                                             "content":  "Я выделю на занятия пятнадцать минут после ужина.",
+                                             "type":  "intention",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  533,
+                                             "source_end":  581,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "451221e2-6587-4775-95e5-04c681d9541a",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Завтра",
+                                             "content":  "Завтра я пройдусь до завтрака.",
+                                             "type":  "intention",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  90,
+                                             "source_end":  119,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "58c787c3-cd87-4edf-88b7-acbe4a0768a9",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Базилик",
+                                             "content":  "Базилику, похоже, не хватает света.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  330,
+                                             "source_end":  364,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "5acdb0a9-02f5-424a-9af5-d31ab7b4c2fc",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Бодрость",
+                                             "content":  "После десяти минут ходьбы я чувствую бодрость.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  43,
+                                             "source_end":  88,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "722dddec-70ab-451a-b601-3e06452e4cc9",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Рост расходов",
+                                             "content":  "Я удивился росту расходов на продукты.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  584,
+                                             "source_end":  621,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "80e710c3-b3ea-42c3-bf6f-1bfd5fc774a6",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Гитара",
+                                             "content":  "Я хочу научиться играть на гитаре.",
+                                             "type":  "intention",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  440,
+                                             "source_end":  473,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "90dddfab-e3bb-438d-b75e-caa6c1d37111",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Продукты",
+                                             "content":  "На прошлой неделе я трижды заказал доставку.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  623,
+                                             "source_end":  666,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "cad3a913-4d5f-4dc6-8d50-39dc6c8c83b8",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Четверг",
+                                             "content":  "На черновик отчёта ушло два часа.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  187,
+                                             "source_end":  219,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "d1f0c2f1-7701-49b5-8353-5bbead38e08e",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Список покупок",
+                                             "content":  "Список покупок, вероятно, сократит лишние траты.",
+                                             "type":  "idea",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  706,
+                                             "source_end":  753,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "d251e37c-ea14-4a42-8275-4c4749203dab",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Гитара",
+                                             "content":  "Меня радует звучание гитары.",
+                                             "type":  "emotion",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  504,
+                                             "source_end":  531,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         },
+                                         {
+                                             "id":  "ef6a5e5f-206d-461e-b549-d606d90ce54f",
+                                             "entry_id":  "ea1e3ae7-a931-4cb9-b144-18d5601e7a6a",
+                                             "title":  "Боязнь опоздания",
+                                             "content":  "Я боюсь опоздать с рабочим отчётом.",
+                                             "type":  "emotion",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  151,
+                                             "source_end":  185,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:17:43.975609+03:00",
+                                             "updated_at":  "2026-12-10T13:17:43.975609+03:00"
+                                         }
+                                     ]
+                    },
+                    {
+                        "attempts":  1,
+                        "clusters":  [
+
+                                     ],
+                        "elapsed_seconds":  4.5403872,
+                        "embeddings":  16,
+                        "entry":  {
+                                      "id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                      "content":  "Утренняя прогулка помогает мне проснуться. После десяти минут ходьбы я чувствую бодрость. Завтра я пройдусь до завтрака. В парке по утрам мало людей.\n\nЯ боюсь опоздать с рабочим отчётом. На черновик отчёта ушло два часа. Я отправлю отчёт в четверг. Стоит разделить отчёт на короткие главы.\n\nУ меня на балконе распустился базилик. Базилику, похоже, не хватает света. Я переставлю горшок на солнечное окно. Как часто нужно поливать базилик?\n\nЯ хочу научиться играть на гитаре. Вчера я разучил два аккорда. Меня радует звучание гитары. Я выделю на занятия пятнадцать минут после ужина.\n\nЯ удивился росту расходов на продукты. На прошлой неделе я трижды заказал доставку. Я попробую составлять список покупок. Список покупок, вероятно, сократит лишние траты.",
+                                      "status":  "pending",
+                                      "version":  1,
+                                      "created_at":  "2026-12-10T10:19:35.7261262Z",
+                                      "updated_at":  "2026-12-10T10:19:35.7261262Z"
+                                  },
+                        "graph":  {
+                                      "nodes":  [
+                                                    {
+                                                        "id":  "1baa7f79-017d-4dc2-b3c8-c8d01e40fac3",
+                                                        "type":  "thought",
+                                                        "title":  "Завтра",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  0,
+                                                                         "y":  0
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "58f126d1-f374-4b4c-918c-8cbedda78075",
+                                                        "type":  "thought",
+                                                        "title":  "Продукты",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  180,
+                                                                         "y":  0
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "5922af74-1d62-469b-914a-9691b52eb3f3",
+                                                        "type":  "thought",
+                                                        "title":  "Бодрость",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  360,
+                                                                         "y":  0
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "7da84da8-438f-4b3a-a072-4881311fee7d",
+                                                        "type":  "thought",
+                                                        "title":  "Поливка",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  540,
+                                                                         "y":  0
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "82d2e8bc-6955-4515-9f71-882badad80ba",
+                                                        "type":  "thought",
+                                                        "title":  "Занятия",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  0,
+                                                                         "y":  180
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "8e5eae64-9ecb-4011-921f-6ee0760089b9",
+                                                        "type":  "thought",
+                                                        "title":  "Отчёт",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  180,
+                                                                         "y":  180
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "95f72b5c-2591-4da3-9531-d3736f6d34a5",
+                                                        "type":  "thought",
+                                                        "title":  "Четверг",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  360,
+                                                                         "y":  180
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "adfc7fd5-d32e-4be7-b6bb-955dd604ed4a",
+                                                        "type":  "thought",
+                                                        "title":  "Базилик",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  540,
+                                                                         "y":  180
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "b054b057-3863-459c-87a2-98dbacd43deb",
+                                                        "type":  "thought",
+                                                        "title":  "Рост расходов",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  0,
+                                                                         "y":  360
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "b3907121-f525-49f4-9dfc-8e6691d3ff6a",
+                                                        "type":  "thought",
+                                                        "title":  "Список покупок",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  180,
+                                                                         "y":  360
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "b59a2b68-c1b6-4a75-9a4e-eaabd8e566fe",
+                                                        "type":  "thought",
+                                                        "title":  "Гитара",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  360,
+                                                                         "y":  360
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "cdf78e9a-5a24-423f-a771-daffb3d8d92d",
+                                                        "type":  "thought",
+                                                        "title":  "Боязнь опоздания",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  540,
+                                                                         "y":  360
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "d7811254-23d6-4596-8c53-10cf9d31dc65",
+                                                        "type":  "thought",
+                                                        "title":  "Базилик",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  0,
+                                                                         "y":  540
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "d8051e89-cd5e-468a-9b95-31a6132cbd29",
+                                                        "type":  "thought",
+                                                        "title":  "Гитара",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  180,
+                                                                         "y":  540
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "e72ad020-4185-4a70-920f-f7c22ba30317",
+                                                        "type":  "thought",
+                                                        "title":  "Утренняя прогулка",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  360,
+                                                                         "y":  540
+                                                                     },
+                                                        "pinned":  false
+                                                    },
+                                                    {
+                                                        "id":  "f3abaa63-4af7-426f-ae82-cacc2e687368",
+                                                        "type":  "thought",
+                                                        "title":  "Отчёт",
+                                                        "importance":  0.5,
+                                                        "cluster_ids":  [
+
+                                                                        ],
+                                                        "position":  {
+                                                                         "x":  540,
+                                                                         "y":  540
+                                                                     },
+                                                        "pinned":  false
+                                                    }
+                                                ],
+                                      "edges":  [
+
+                                                ]
+                                  },
+                        "http_status":  201,
+                        "job_status":  "completed",
+                        "last_error":  null,
+                        "memberships":  0,
+                        "relations":  0,
+                        "thoughts":  [
+                                         {
+                                             "id":  "1baa7f79-017d-4dc2-b3c8-c8d01e40fac3",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Завтра",
+                                             "content":  "Завтра я пройдусь до завтрака.",
+                                             "type":  "intention",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  90,
+                                             "source_end":  119,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "58f126d1-f374-4b4c-918c-8cbedda78075",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Продукты",
+                                             "content":  "На прошлой неделе я трижды заказал доставку.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  623,
+                                             "source_end":  666,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "5922af74-1d62-469b-914a-9691b52eb3f3",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Бодрость",
+                                             "content":  "После десяти минут ходьбы я чувствую бодрость.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  43,
+                                             "source_end":  88,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "7da84da8-438f-4b3a-a072-4881311fee7d",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Поливка",
+                                             "content":  "Как часто нужно поливать базилик?",
+                                             "type":  "question",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  405,
+                                             "source_end":  438,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "82d2e8bc-6955-4515-9f71-882badad80ba",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Занятия",
+                                             "content":  "Я выделю на занятия пятнадцать минут после ужина.",
+                                             "type":  "intention",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  533,
+                                             "source_end":  581,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "8e5eae64-9ecb-4011-921f-6ee0760089b9",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Отчёт",
+                                             "content":  "Я отправлю отчёт в четверг.",
+                                             "type":  "intention",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  221,
+                                             "source_end":  247,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "95f72b5c-2591-4da3-9531-d3736f6d34a5",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Четверг",
+                                             "content":  "На черновик отчёта ушло два часа.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  187,
+                                             "source_end":  219,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "adfc7fd5-d32e-4be7-b6bb-955dd604ed4a",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Базилик",
+                                             "content":  "Базилику, похоже, не хватает света.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  330,
+                                             "source_end":  364,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "b054b057-3863-459c-87a2-98dbacd43deb",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Рост расходов",
+                                             "content":  "Я удивился росту расходов на продукты.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  584,
+                                             "source_end":  621,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "b3907121-f525-49f4-9dfc-8e6691d3ff6a",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Список покупок",
+                                             "content":  "Список покупок, вероятно, сократит лишние траты.",
+                                             "type":  "idea",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  706,
+                                             "source_end":  753,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "b59a2b68-c1b6-4a75-9a4e-eaabd8e566fe",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Гитара",
+                                             "content":  "Я хочу научиться играть на гитаре.",
+                                             "type":  "intention",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  440,
+                                             "source_end":  473,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "cdf78e9a-5a24-423f-a771-daffb3d8d92d",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Боязнь опоздания",
+                                             "content":  "Я боюсь опоздать с рабочим отчётом.",
+                                             "type":  "emotion",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  151,
+                                             "source_end":  185,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "d7811254-23d6-4596-8c53-10cf9d31dc65",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Базилик",
+                                             "content":  "У меня на балконе распустился базилик.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  291,
+                                             "source_end":  328,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "d8051e89-cd5e-468a-9b95-31a6132cbd29",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Гитара",
+                                             "content":  "Меня радует звучание гитары.",
+                                             "type":  "emotion",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  504,
+                                             "source_end":  531,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "e72ad020-4185-4a70-920f-f7c22ba30317",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Утренняя прогулка",
+                                             "content":  "Утренняя прогулка помогает мне проснуться.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  0,
+                                             "source_end":  41,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         },
+                                         {
+                                             "id":  "f3abaa63-4af7-426f-ae82-cacc2e687368",
+                                             "entry_id":  "3725daf6-c4b2-40d6-bd92-0e74eaf961ad",
+                                             "title":  "Отчёт",
+                                             "content":  "В парке по утрам мало людей.",
+                                             "type":  "observation",
+                                             "origin":  "ai",
+                                             "review_status":  "pending",
+                                             "importance":  0.5,
+                                             "source_start":  121,
+                                             "source_end":  148,
+                                             "entry_version":  1,
+                                             "created_at":  "2026-12-10T13:19:39.946362+03:00",
+                                             "updated_at":  "2026-12-10T13:19:39.946362+03:00"
+                                         }
+                                     ]
+                    }
+                ]
+}
+}

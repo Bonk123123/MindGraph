@@ -1,0 +1,30 @@
+name: mindgraph
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_DB: mindgraph
+      POSTGRES_USER: mindgraph
+      POSTGRES_PASSWORD: mindgraph
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./migrations/001_enable_vector.sql:/docker-entrypoint-initdb.d/001_enable_vector.sql:ro
+      - ./migrations/002_create_entries_and_processing_jobs.sql:/docker-entrypoint-initdb.d/002_create_entries_and_processing_jobs.sql:ro
+      - ./migrations/003_index_processing_jobs.sql:/docker-entrypoint-initdb.d/003_index_processing_jobs.sql:ro
+      - ./migrations/004_create_thoughts.sql:/docker-entrypoint-initdb.d/004_create_thoughts.sql:ro
+      - ./migrations/005_create_users_and_sessions.sql:/docker-entrypoint-initdb.d/005_create_users_and_sessions.sql:ro
+      - ./migrations/006_create_user_settings.sql:/docker-entrypoint-initdb.d/006_create_user_settings.sql:ro
+      - ./migrations/007_create_thought_embeddings.sql:/docker-entrypoint-initdb.d/007_create_thought_embeddings.sql:ro
+      - ./migrations/008_create_relations.sql:/docker-entrypoint-initdb.d/008_create_relations.sql:ro
+      - ./migrations/009_create_clusters.sql:/docker-entrypoint-initdb.d/009_create_clusters.sql:ro
+      - ./migrations/010_create_graph_snapshots.sql:/docker-entrypoint-initdb.d/010_create_graph_snapshots.sql:ro
+      - ./migrations/011_track_generated_relations.sql:/docker-entrypoint-initdb.d/011_track_generated_relations.sql:ro
+      - ./migrations/012_sync_entry_processing_status.sql:/docker-entrypoint-initdb.d/012_sync_entry_processing_status.sql:ro
+      - ./migrations/013_create_runtime_configs.sql:/docker-entrypoint-initdb.d/013_create_runtime_configs.sql:ro
+      - ./migrations/014_add_graph_position_jitter.sql:/docker-entrypoint-initdb.d/014_add_graph_position_jitter.sql:ro
+
+volumes:
+  postgres-data:

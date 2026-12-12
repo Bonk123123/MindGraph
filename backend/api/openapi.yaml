@@ -1,0 +1,1085 @@
+openapi: 3.0.3
+info:
+  title: MindGraph API
+  version: 0.1.0
+security:
+  - bearerAuth: []
+paths:
+  /auth/register:
+    post:
+      operationId: register
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registration'
+      responses:
+        '201':
+          description: Access and refresh tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tokens'
+        '400':
+          description: Invalid request
+        '409':
+          description: Email already registered
+        '413':
+          description: Request body too large
+        '500':
+          description: Authentication service failed
+        '503':
+          description: Authentication service unavailable
+  /auth/login:
+    post:
+      operationId: login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credentials'
+      responses:
+        '200':
+          description: Access and refresh tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tokens'
+        '400':
+          description: Invalid request
+        '401':
+          description: Invalid credentials or token
+        '413':
+          description: Request body too large
+        '500':
+          description: Authentication service failed
+        '503':
+          description: Authentication service unavailable
+  /auth/refresh:
+    post:
+      operationId: refresh
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: Access and refresh tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tokens'
+        '400':
+          description: Invalid request
+        '401':
+          description: Invalid credentials or token
+        '413':
+          description: Request body too large
+        '500':
+          description: Authentication service failed
+        '503':
+          description: Authentication service unavailable
+  /auth/logout:
+    post:
+      operationId: logout
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '204':
+          description: Session revoked
+        '400':
+          description: Invalid request
+        '401':
+          description: Invalid credentials or token
+        '413':
+          description: Request body too large
+        '500':
+          description: Authentication service failed
+        '503':
+          description: Authentication service unavailable
+  /users/me:
+    get:
+      operationId: getMe
+      responses:
+        '200':
+          description: Current user profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Valid access token required
+        '404':
+          description: User not found
+        '500':
+          description: User operation failed
+        '503':
+          description: User service unavailable
+    patch:
+      operationId: updateMe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfilePatch'
+      responses:
+        '200':
+          description: Updated user profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '400':
+          description: Invalid request
+        '401':
+          description: Valid access token required
+        '404':
+          description: User not found
+        '409':
+          description: Email already registered
+        '413':
+          description: Request body too large
+        '500':
+          description: User operation failed
+        '503':
+          description: User service unavailable
+    delete:
+      operationId: deleteMe
+      responses:
+        '204':
+          description: Account and its data deleted
+        '401':
+          description: Valid access token required
+        '404':
+          description: User not found
+        '500':
+          description: User operation failed
+        '503':
+          description: User service unavailable
+  /users/me/password:
+    put:
+      operationId: updatePassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordChange'
+      responses:
+        '204':
+          description: Password changed and all sessions revoked
+        '400':
+          description: Invalid request
+        '401':
+          description: Valid access token required
+        '403':
+          description: Incorrect current password
+        '404':
+          description: User not found
+        '409':
+          description: Password changed concurrently
+        '413':
+          description: Request body too large
+        '500':
+          description: User operation failed
+        '503':
+          description: User service unavailable
+  /users/me/settings:
+    get:
+      operationId: getSettings
+      responses:
+        '200':
+          description: Current user settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSettings'
+        '401':
+          description: Valid access token required
+        '404':
+          description: User not found
+        '500':
+          description: User operation failed
+        '503':
+          description: User service unavailable
+    patch:
+      operationId: updateSettings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettingsPatch'
+      responses:
+        '200':
+          description: Updated user settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSettings'
+        '400':
+          description: Invalid request
+        '401':
+          description: Valid access token required
+        '404':
+          description: User not found
+        '413':
+          description: Request body too large
+        '500':
+          description: User operation failed
+        '503':
+          description: User service unavailable
+  /entries:
+    post:
+      operationId: createEntry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [content]
+              properties:
+                content:
+                  type: string
+                  minLength: 1
+                  maxLength: 20000
+      responses:
+        '201':
+          description: Entry created and queued for processing
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, content, status, version, created_at, updated_at]
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  content:
+                    type: string
+                  status:
+                    type: string
+                    enum: [pending]
+                  version:
+                    type: integer
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: Invalid entry body
+        '401':
+          description: Authenticated user required
+        '413':
+          description: Request body too large
+        '500':
+          description: Could not persist the entry and processing job
+        '503':
+          description: Database is not configured
+    get:
+      operationId: listEntries
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100, default: 50}
+        - name: offset
+          in: query
+          schema: {type: integer, minimum: 0, default: 0}
+      responses:
+        '200':
+          description: The caller's entries, newest first, with their current processing status
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Entry'
+        '400': {description: Invalid pagination}
+        '401': {description: Valid access token required}
+        '500': {description: Entries could not be loaded}
+        '503': {description: Database is not configured}
+  /entries/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: getEntry
+      responses:
+        '200':
+          $ref: '#/components/responses/Entry'
+        '400': {description: Invalid entry ID}
+        '401': {description: Valid access token required}
+        '404': {description: Entry not found}
+        '500': {description: Entry could not be loaded}
+        '503': {description: Database is not configured}
+    patch:
+      operationId: updateEntry
+      description: Replaces changed content and queues extraction for a new version. An identical body keeps the current version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [content]
+              properties:
+                content: {type: string, minLength: 1, maxLength: 20000}
+      responses:
+        '200':
+          $ref: '#/components/responses/Entry'
+        '400': {description: Invalid entry ID or body}
+        '401': {description: Valid access token required}
+        '404': {description: Entry not found}
+        '413': {description: Request body too large}
+        '500': {description: Entry and processing job could not be saved}
+        '503': {description: Database is not configured}
+    delete:
+      operationId: deleteEntry
+      responses:
+        '204': {description: Entry and its dependent data deleted}
+        '400': {description: Invalid entry ID}
+        '401': {description: Valid access token required}
+        '404': {description: Entry not found}
+        '500': {description: Entry could not be deleted}
+        '503': {description: Database is not configured}
+  /entries/{id}/retry:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      operationId: retryEntry
+      responses:
+        '202':
+          description: The failed extraction for the current version is queued again
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {type: string, enum: [pending]}
+        '400': {description: Invalid entry ID}
+        '401': {description: Valid access token required}
+        '404': {description: Entry not found}
+        '409': {description: The current version has no failed extraction to retry}
+        '500': {description: Extraction could not be queued}
+        '503': {description: Database is not configured}
+  /entries/{id}/thoughts:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: listEntryThoughts
+      responses:
+        '200':
+          description: Thoughts belonging to the entry
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Thought'
+        '401':
+          description: User identity is missing
+        '404':
+          description: Entry not found
+    post:
+      operationId: createThought
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [title, content, type, source_start, source_end]
+              properties:
+                title: {type: string, minLength: 1, maxLength: 200}
+                content: {type: string, minLength: 1, maxLength: 20000}
+                type:
+                  $ref: '#/components/schemas/ThoughtType'
+                source_start: {type: integer, minimum: 0, description: Inclusive Unicode code point offset}
+                source_end: {type: integer, minimum: 1, description: Exclusive Unicode code point offset}
+      responses:
+        '201':
+          $ref: '#/components/responses/Thought'
+        '400':
+          description: Invalid ID or thought payload
+        '401':
+          description: User identity is missing
+        '404':
+          description: Entry not found
+        '409':
+          description: Entry version changed
+  /thoughts/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getThought
+      responses:
+        '200':
+          $ref: '#/components/responses/Thought'
+        '401':
+          description: User identity is missing
+        '404':
+          description: Thought not found
+    patch:
+      operationId: updateThought
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                title: {type: string, minLength: 1, maxLength: 200}
+                content: {type: string, minLength: 1, maxLength: 20000}
+                type:
+                  $ref: '#/components/schemas/ThoughtType'
+                review_status: {type: string, enum: [pending, accepted, rejected]}
+                importance: {type: number, minimum: 0, maximum: 1}
+      responses:
+        '200':
+          $ref: '#/components/responses/Thought'
+        '400':
+          description: Invalid ID or thought payload
+        '401':
+          description: User identity is missing
+        '404':
+          description: Thought not found
+    delete:
+      operationId: deleteThought
+      responses:
+        '204':
+          description: Thought deleted
+        '401':
+          description: User identity is missing
+        '404':
+          description: Thought not found
+  /thoughts/{id}/relations:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: listThoughtRelations
+      responses:
+        '200':
+          description: Relations of the thought, ordered by descending similarity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Relation'
+        '400':
+          description: Invalid ID or request body
+        '401':
+          description: Valid access token required
+        '404':
+          description: Relation or thought not found for the current user
+        '500':
+          description: Relation operation failed
+        '503':
+          description: Relation service unavailable
+  /relations:
+    post:
+      operationId: createRelation
+      description: Creates an undirected relation between two thoughts owned by the current user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RelationCreate'
+      responses:
+        '201':
+          description: Relation created
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Relation'
+        '400':
+          description: Invalid ID or request body
+        '401':
+          description: Valid access token required
+        '404':
+          description: Relation or thought not found for the current user
+        '409':
+          description: Relation already exists or a thought has reached the configured relation limit
+        '413':
+          description: Request body too large
+        '500':
+          description: Relation operation failed
+        '503':
+          description: Relation service unavailable
+  /relations/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: getRelation
+      responses:
+        '200':
+          description: Relation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Relation'
+        '400':
+          description: Invalid ID or request body
+        '401':
+          description: Valid access token required
+        '404':
+          description: Relation or thought not found for the current user
+        '500':
+          description: Relation operation failed
+        '503':
+          description: Relation service unavailable
+    patch:
+      operationId: updateRelation
+      description: Updates the similarity score of an existing relation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RelationPatch'
+      responses:
+        '200':
+          description: Updated relation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Relation'
+        '400':
+          description: Invalid ID or request body
+        '401':
+          description: Valid access token required
+        '404':
+          description: Relation or thought not found for the current user
+        '413':
+          description: Request body too large
+        '500':
+          description: Relation operation failed
+        '503':
+          description: Relation service unavailable
+    delete:
+      operationId: deleteRelation
+      responses:
+        '204':
+          description: Relation deleted
+        '400':
+          description: Invalid ID or request body
+        '401':
+          description: Valid access token required
+        '404':
+          description: Relation or thought not found for the current user
+        '500':
+          description: Relation operation failed
+        '503':
+          description: Relation service unavailable
+  /clusters:
+    get:
+      operationId: listClusters
+      responses:
+        '200':
+          description: Clusters owned by the current user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Cluster'
+        '401':
+          description: Valid access token required
+        '500':
+          description: Cluster operation failed
+        '503':
+          description: Cluster service unavailable
+  /clusters/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: getCluster
+      responses:
+        '200':
+          $ref: '#/components/responses/Cluster'
+        '400':
+          description: Invalid ID or request body
+        '401':
+          description: Valid access token required
+        '404':
+          description: Cluster or thought membership not found for the current user
+        '500':
+          description: Cluster operation failed
+        '503':
+          description: Cluster service unavailable
+    patch:
+      operationId: updateCluster
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCluster'
+      responses:
+        '200':
+          $ref: '#/components/responses/Cluster'
+        '400':
+          description: Invalid ID or request body
+        '401':
+          description: Valid access token required
+        '404':
+          description: Cluster or thought membership not found for the current user
+        '413':
+          description: Request body too large
+        '500':
+          description: Cluster operation failed
+        '503':
+          description: Cluster service unavailable
+    delete:
+      operationId: deleteCluster
+      responses:
+        '204':
+          description: Cluster and memberships deleted. The thoughts remain available.
+        '400':
+          description: Invalid ID or request body
+        '401':
+          description: Valid access token required
+        '404':
+          description: Cluster or thought membership not found for the current user
+        '500':
+          description: Cluster operation failed
+        '503':
+          description: Cluster service unavailable
+  /clusters/{id}/thoughts:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: listClusterThoughts
+      responses:
+        '200':
+          description: Thought memberships ordered by decreasing relevance
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClusterMember'
+        '400':
+          description: Invalid ID or request body
+        '401':
+          description: Valid access token required
+        '404':
+          description: Cluster or thought membership not found for the current user
+        '500':
+          description: Cluster operation failed
+        '503':
+          description: Cluster service unavailable
+  /clusters/{id}/thoughts/{thoughtId}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: thoughtId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    delete:
+      operationId: removeClusterThought
+      responses:
+        '204':
+          description: Membership removed. The centroid is recalculated, or the cluster is deleted if empty.
+        '400':
+          description: Invalid ID or request body
+        '401':
+          description: Valid access token required
+        '404':
+          description: Cluster or thought membership not found for the current user
+        '500':
+          description: Cluster operation failed
+        '503':
+          description: Cluster service unavailable
+  /graph:
+    get:
+      operationId: getGraph
+      responses:
+        '200':
+          description: Graph snapshot for the current user with automatic and pinned coordinates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Graph'
+        '401':
+          description: Valid access token required
+        '500':
+          description: Graph could not be loaded
+        '503':
+          description: Graph service unavailable
+  /graph/positions:
+    put:
+      operationId: updateGraphPositions
+      description: Updates the supplied nodes atomically and preserves other pins. Pinning requires both coordinates. Set pinned to false to return a node to automatic layout.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [positions]
+              properties:
+                positions:
+                  type: array
+                  minItems: 1
+                  maxItems: 1000
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [id]
+                    properties:
+                      id: {type: string, format: uuid}
+                      x: {type: number}
+                      y: {type: number}
+                      pinned: {type: boolean, default: true}
+      responses:
+        '200':
+          description: Updated graph
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Graph'
+        '400': {description: Invalid positions or duplicate node IDs}
+        '401': {description: Valid access token required}
+        '404': {description: At least one node is absent from the caller's graph}
+        '413': {description: Request body too large}
+        '500': {description: Graph positions could not be saved}
+        '503': {description: Graph service unavailable}
+  /search:
+    post:
+      operationId: search
+      description: Searches the caller's thoughts. Case-insensitive title and content matches rank ahead of semantic-only matches. Hybrid mode also matches compatible embeddings at cosine similarity of at least 0.5.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [query]
+              properties:
+                query: {type: string, minLength: 1, maxLength: 2000}
+                mode: {type: string, enum: [hybrid, text], default: hybrid}
+                limit: {type: integer, minimum: 1, maximum: 100, default: 20}
+      responses:
+        '200':
+          description: Ranked matching thoughts with cosine similarity when available
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [thought, similarity]
+                  properties:
+                    thought:
+                      $ref: '#/components/schemas/Thought'
+                    similarity: {type: number, nullable: true, minimum: -1, maximum: 1}
+        '400': {description: Invalid search body}
+        '401': {description: Valid access token required}
+        '413': {description: Request body too large}
+        '500': {description: Search failed}
+        '502': {description: The embedding provider failed in hybrid mode}
+        '503': {description: Search service unavailable}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Entry:
+      type: object
+      required: [id, content, status, version, created_at, updated_at]
+      properties:
+        id: {type: string, format: uuid}
+        content: {type: string}
+        status: {type: string, enum: [pending, processing, processed, failed, outdated]}
+        version: {type: integer, minimum: 1}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+    Relation:
+      type: object
+      required: [id, user_id, source_id, target_id, similarity, created_at]
+      properties:
+        id: {type: string, format: uuid}
+        user_id: {type: string, format: uuid}
+        source_id: {type: string, format: uuid}
+        target_id: {type: string, format: uuid}
+        similarity: {type: number, format: double, minimum: -1, maximum: 1}
+        created_at: {type: string, format: date-time}
+    RelationCreate:
+      type: object
+      additionalProperties: false
+      required: [source_id, target_id, similarity]
+      properties:
+        source_id: {type: string, format: uuid}
+        target_id: {type: string, format: uuid}
+        similarity: {type: number, format: double, minimum: -1, maximum: 1}
+    RelationPatch:
+      type: object
+      additionalProperties: false
+      required: [similarity]
+      properties:
+        similarity: {type: number, format: double, minimum: -1, maximum: 1}
+    ProfilePatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        username: {type: string, minLength: 1, maxLength: 80}
+        email: {type: string, format: email}
+    PasswordChange:
+      type: object
+      additionalProperties: false
+      required: [current_password, new_password]
+      properties:
+        current_password: {type: string, format: password}
+        new_password:
+          type: string
+          format: password
+          minLength: 8
+          description: Maximum 72 UTF-8 bytes
+    SettingsPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        language: {type: string, description: BCP 47 language tag}
+        timezone: {type: string, description: IANA time zone name}
+    UserSettings:
+      type: object
+      required: [user_id, language, timezone, created_at, updated_at]
+      properties:
+        user_id: {type: string, format: uuid}
+        language: {type: string, default: en}
+        timezone: {type: string, default: UTC}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+    Credentials:
+      type: object
+      required: [email, password]
+      properties:
+        email: {type: string, format: email}
+        password: {type: string, format: password}
+    Registration:
+      allOf:
+        - $ref: '#/components/schemas/Credentials'
+        - type: object
+          required: [username]
+          properties:
+            username: {type: string, minLength: 1, maxLength: 80}
+    RefreshRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token: {type: string}
+    Tokens:
+      type: object
+      required: [access_token, refresh_token, token_type, expires_in]
+      properties:
+        access_token: {type: string}
+        refresh_token: {type: string}
+        token_type: {type: string, enum: [Bearer]}
+        expires_in: {type: integer, description: Access token lifetime in seconds}
+    UserProfile:
+      type: object
+      required: [id, username, email, created_at, updated_at]
+      properties:
+        id: {type: string, format: uuid}
+        username: {type: string}
+        email: {type: string, format: email}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+    ThoughtType:
+      type: string
+      enum: [observation, belief, question, hypothesis, emotion, idea, intention]
+    Thought:
+      type: object
+      required: [id, entry_id, title, content, type, origin, review_status, importance, source_start, source_end, entry_version, created_at, updated_at]
+      properties:
+        id: {type: string, format: uuid}
+        entry_id: {type: string, format: uuid}
+        title: {type: string}
+        content: {type: string}
+        type:
+          $ref: '#/components/schemas/ThoughtType'
+        origin: {type: string, enum: [manual, ai]}
+        review_status: {type: string, enum: [pending, accepted, rejected]}
+        importance: {type: number}
+        source_start: {type: integer}
+        source_end: {type: integer}
+        entry_version: {type: integer}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+    Cluster:
+      type: object
+      required: [id, user_id, title, description, centroid, importance, created_at, updated_at]
+      properties:
+        id: {type: string, format: uuid}
+        user_id: {type: string, format: uuid}
+        title: {type: string}
+        description: {type: string}
+        centroid:
+          type: array
+          items: {type: number, format: float}
+        importance: {type: number, minimum: 0, maximum: 1}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+    UpdateCluster:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        title: {type: string, minLength: 1, maxLength: 200}
+        description: {type: string, minLength: 1, maxLength: 2000}
+        importance: {type: number, minimum: 0, maximum: 1}
+    ClusterMember:
+      type: object
+      required: [cluster_id, thought_id, entry_id, title, content, type, relevance, created_at]
+      properties:
+        cluster_id: {type: string, format: uuid}
+        thought_id: {type: string, format: uuid}
+        entry_id: {type: string, format: uuid}
+        title: {type: string}
+        content: {type: string}
+        type:
+          $ref: '#/components/schemas/ThoughtType'
+        relevance: {type: number, minimum: -1, maximum: 1}
+        created_at: {type: string, format: date-time, description: Membership creation time}
+    Graph:
+      type: object
+      required: [nodes, edges]
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/GraphNode'
+        edges:
+          type: array
+          items:
+            $ref: '#/components/schemas/GraphEdge'
+    GraphNode:
+      type: object
+      required: [id, type, title, content, importance, cluster_ids, position, pinned]
+      properties:
+        id: {type: string, format: uuid}
+        type: {type: string, enum: [thought, cluster]}
+        title: {type: string}
+        content:
+          type: string
+          description: Full thought text or cluster description, depending on the node type.
+        importance: {type: number, minimum: 0, maximum: 1}
+        cluster_ids:
+          type: array
+          items: {type: string, format: uuid}
+        position:
+          type: object
+          required: [x, y]
+          properties:
+            x: {type: number}
+            y: {type: number}
+        pinned: {type: boolean}
+    GraphEdge:
+      type: object
+      required: [id, source_id, target_id, type, weight]
+      properties:
+        id: {type: string}
+        source_id: {type: string, format: uuid}
+        target_id: {type: string, format: uuid}
+        type: {type: string, enum: [relation, membership]}
+        weight: {type: number, minimum: -1, maximum: 1}
+  responses:
+    Cluster:
+      description: Cluster
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Cluster'
+    Thought:
+      description: Thought
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Thought'
+    Entry:
+      description: Entry with the processing status of its current version
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Entry'

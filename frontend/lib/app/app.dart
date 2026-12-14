@@ -10,12 +10,15 @@ class MindGraphApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final reducedMotion = MediaQuery.disableAnimationsOf(context);
     return MaterialApp.router(
       routerConfig: ref.watch(routerProvider),
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      theme: AppTheme.light,
+      theme: reducedMotion ? AppTheme.lightReducedMotion : AppTheme.light,
+      darkTheme: reducedMotion ? AppTheme.darkReducedMotion : AppTheme.dark,
+      themeAnimationStyle: reducedMotion ? AnimationStyle.noAnimation : null,
     );
   }
 }

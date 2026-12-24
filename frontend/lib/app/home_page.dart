@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({this.onOpenClusters, super.key});
+
+  final VoidCallback? onOpenClusters;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -21,6 +23,17 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         backgroundColor: theme.colorScheme.inversePrimary,
         title: Text(strings.appTitle),
+        actions: [
+          if (widget.onOpenClusters != null)
+            TextButton(
+              onPressed: widget.onOpenClusters,
+              child: Text(
+                Localizations.localeOf(context).languageCode == 'ru'
+                    ? 'Кластеры'
+                    : 'Clusters',
+              ),
+            ),
+        ],
       ),
       body: Center(
         child: Column(

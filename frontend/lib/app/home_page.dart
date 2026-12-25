@@ -7,11 +7,13 @@ import '../l10n/app_localizations.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({
+    required this.onOpenClusters,
     required this.openSearch,
     required this.openEntry,
     super.key,
   });
 
+  final VoidCallback onOpenClusters;
   final VoidCallback openSearch;
   final ValueChanged<String> openEntry;
 
@@ -81,6 +83,14 @@ class _HomePageState extends State<HomePage> {
                 onPressed: () => context.pushNamed('journal'),
                 child: Text(JournalStrings.of(context).title),
               ),
+            ),
+          ),
+          TextButton(
+            onPressed: widget.onOpenClusters,
+            child: Text(
+              Localizations.localeOf(context).languageCode == 'ru'
+                  ? 'Кластеры'
+                  : 'Clusters',
             ),
           ),
         ],

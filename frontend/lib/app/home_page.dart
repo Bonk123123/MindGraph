@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../features/journal/presentation/l10n/journal_strings.dart';
 import '../l10n/app_localizations.dart';
 
 class HomePage extends StatefulWidget {
@@ -21,6 +23,18 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         backgroundColor: theme.colorScheme.inversePrimary,
         title: Text(strings.appTitle),
+        actions: [
+          Localizations.override(
+            context: context,
+            delegates: const [JournalStrings.delegate],
+            child: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => context.pushNamed('journal'),
+                child: Text(JournalStrings.of(context).title),
+              ),
+            ),
+          ),
+        ],
       ),
       body: Center(
         child: Column(

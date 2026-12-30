@@ -1,0 +1,48 @@
+name: Build MindGraph iOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Build unsigned iOS app
+        run: |
+          flutter build ios --release --no-codesign \
+            --dart-define=API_BASE_URL=https://mindgraph-q529.onrender.com
+
+      - name: Package IPA for Sideloadly
+        run: |
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          ditto Runner.app Payload/Runner.app
+          ditto -c -k --keepParent Payload MindGraph.ipa
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MindGraph-iOS
+          path: frontend/build/ios/iphoneos/MindGraph.ipa
+          if-no-files-found: error
+          retention-days: 7

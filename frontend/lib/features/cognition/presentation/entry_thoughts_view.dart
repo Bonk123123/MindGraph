@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/presentation/widgets/app_content.dart';
 import '../../../shared/presentation/widgets/app_status.dart';
 import '../../../shared/presentation/widgets/confirm_destructive_action.dart';
 import '../application/cognition_actions.dart';
@@ -172,49 +173,70 @@ class _EntryThoughtsViewState extends State<EntryThoughtsView> {
             }
             return AppEmpty(
               title: extractionStatus ?? strings.noEntryThoughts,
+              icon: Icons.lightbulb_outline_rounded,
               message: extractionStatus == null
                   ? strings.addManually
                   : strings.refreshStatus,
             );
           }
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
-            children: [
-              for (final (origin, heading) in [
-                (ThoughtOrigin.ai, strings.extractedThoughts),
-                (ThoughtOrigin.manual, strings.manualThoughts),
-              ]) ...[
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    heading,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ),
-                if (origin == ThoughtOrigin.ai && extractionStatus != null)
+          return LayoutBuilder(
+            builder: (context, constraints) => ListView(
+              padding: contentPadding(constraints.maxWidth, bottom: 108),
+              children: [
+                for (final (origin, heading) in [
+                  (ThoughtOrigin.ai, strings.extractedThoughts),
+                  (ThoughtOrigin.manual, strings.manualThoughts),
+                ]) ...[
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Semantics(
-                      liveRegion: true,
-                      child: Text(extractionStatus),
+                    padding: const EdgeInsets.only(top: 8, bottom: 16),
+                    child: Row(
+                      spacing: 12,
+                      children: [
+                        AppIconTile(
+                          origin == ThoughtOrigin.ai
+                              ? Icons.auto_awesome_outlined
+                              : Icons.edit_note_rounded,
+                          color: origin == ThoughtOrigin.ai
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.tertiary,
+                        ),
+                        Expanded(
+                          child: Text(
+                            heading,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                for (final thought in entry.thoughts.where(
-                  (item) => item.origin == origin,
-                ))
-                  _card(entry, thought),
-                if ((origin != ThoughtOrigin.ai || extractionStatus == null) &&
-                    !entry.thoughts.any((thought) => thought.origin == origin))
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text(
-                      origin == ThoughtOrigin.ai
-                          ? strings.noExtractedThoughts
-                          : strings.noManualThoughts,
+                  if (origin == ThoughtOrigin.ai && extractionStatus != null)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(extractionStatus),
+                      ),
                     ),
-                  ),
+                  for (final thought in entry.thoughts.where(
+                    (item) => item.origin == origin,
+                  ))
+                    _card(entry, thought),
+                  if ((origin != ThoughtOrigin.ai ||
+                          extractionStatus == null) &&
+                      !entry.thoughts.any(
+                        (thought) => thought.origin == origin,
+                      ))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        origin == ThoughtOrigin.ai
+                            ? strings.noExtractedThoughts
+                            : strings.noManualThoughts,
+                      ),
+                    ),
+                ],
               ],
-            ],
+            ),
           );
         },
       ),
@@ -229,61 +251,116 @@ class _EntryThoughtsViewState extends State<EntryThoughtsView> {
       manualSourceVerified: entry.verifiedManualSourceIds.contains(thought.id),
     );
     final colors = Theme.of(context).colorScheme;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
-          children: [
-            Text(thought.title, style: Theme.of(context).textTheme.titleMedium),
-            Text(strings.thoughtMetadata(thought)),
-            SelectableText(thought.content),
-            if (excerpt != null)
-              SelectableText(
-                excerpt,
-                style: TextStyle(backgroundColor: colors.secondaryContainer),
+    final text = Theme.of(context).textTheme;
+    final accent = switch (thought.reviewStatus) {
+      ReviewStatus.pending => colors.primary,
+      ReviewStatus.accepted => colors.tertiary,
+      ReviewStatus.rejected => colors.error,
+    };
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 8,
+            children: [
+              Text(thought.title, style: text.titleMedium),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  child: Text(
+                    strings.thoughtMetadata(thought),
+                    style: text.labelMedium?.copyWith(color: accent),
+                  ),
+                ),
               ),
-            Wrap(
-              spacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                PopupMenuButton<ReviewStatus>(
-                  enabled: !_busy,
-                  onSelected: (status) => _perform(
-                    () => widget.controller.update(
-                      thought.id,
-                      ThoughtChanges(reviewStatus: status),
+              SelectableText(thought.content, style: text.bodyLarge),
+              if (excerpt != null)
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: colors.secondaryContainer.withValues(alpha: 0.55),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: SelectableText(
+                    excerpt,
+                    style: text.bodyMedium?.copyWith(
+                      color: colors.onSecondaryContainer,
                     ),
                   ),
-                  itemBuilder: (context) => [
-                    for (final status in ReviewStatus.values)
-                      if (status != thought.reviewStatus)
-                        PopupMenuItem(
-                          value: status,
-                          child: Text(strings.reviewLabel(status)),
-                        ),
-                  ],
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Text(strings.review),
+                ),
+              const Divider(height: 12),
+              Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  PopupMenuButton<ReviewStatus>(
+                    enabled: !_busy,
+                    onSelected: (status) => _perform(
+                      () => widget.controller.update(
+                        thought.id,
+                        ThoughtChanges(reviewStatus: status),
+                      ),
+                    ),
+                    itemBuilder: (context) => [
+                      for (final status in ReviewStatus.values)
+                        if (status != thought.reviewStatus)
+                          PopupMenuItem(
+                            value: status,
+                            child: Text(strings.reviewLabel(status)),
+                          ),
+                    ],
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 12,
+                        horizontal: 8,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              strings.review,
+                              style: text.labelLarge?.copyWith(
+                                color: colors.primary,
+                              ),
+                            ),
+                          ),
+                          Icon(
+                            Icons.arrow_drop_down_rounded,
+                            color: colors.primary,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
-                TextButton(
-                  onPressed: _busy
-                      ? null
-                      : () => _perform(() => _edit(source, thought)),
-                  child: Text(strings.edit),
-                ),
-                TextButton(
-                  onPressed: _busy
-                      ? null
-                      : () => _perform(() => _delete(thought)),
-                  child: Text(strings.delete),
-                ),
-              ],
-            ),
-          ],
+                  TextButton(
+                    onPressed: _busy
+                        ? null
+                        : () => _perform(() => _edit(source, thought)),
+                    child: Text(strings.edit),
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(foregroundColor: colors.error),
+                    onPressed: _busy
+                        ? null
+                        : () => _perform(() => _delete(thought)),
+                    child: Text(strings.delete),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -79,7 +79,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, 'Clusters'));
+    ProviderScope.containerOf(
+      tester.element(find.byType(MindGraphApp)),
+    ).read(routerProvider).go('/clusters');
     await tester.pumpAndSettle();
     verifyNever(repository.list);
 
@@ -116,7 +118,9 @@ void main() {
     expect(find.text(cluster.title), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(TextButton, 'Clusters'), findsOneWidget);
+    await tester.tap(find.byTooltip('Show menu'));
+    await tester.pumpAndSettle();
+    expect(find.text('Clusters'), findsOneWidget);
   });
 
   testWidgets('a thought link survives cluster deletion and can retry', (
@@ -257,15 +261,16 @@ void main() {
   testWidgets('empty list uses the active app locale', (tester) async {
     final repository = _Repository();
     when(repository.list).thenAnswer((_) async => []);
-    for (final (language, emptyLabel) in [
-      ('en', 'No clusters yet'),
-      ('ru', 'Кластеров пока нет'),
+    for (final (language, emptyLabel, refreshLabel) in [
+      ('en', 'No clusters yet', 'Refresh'),
+      ('ru', 'Кластеров пока нет', 'Обновить'),
     ]) {
       await tester.pumpWidget(
         _app(repository, locale: Locale(language), onOpenThought: (_, _, _) {}),
       );
       await tester.pumpAndSettle();
       expect(find.text(emptyLabel), findsOneWidget);
+      expect(find.byTooltip(refreshLabel), findsOneWidget);
     }
   });
 
@@ -333,9 +338,11 @@ void main() {
     await tester.tap(save);
     await tester.pumpAndSettle();
 
-    final changes = verify(
-      () => repository.update(cluster.id, captureAny()),
-    ).captured.single as ClusterChanges;
+    final changes =
+        verify(
+              () => repository.update(cluster.id, captureAny()),
+            ).captured.single
+            as ClusterChanges;
     expect(changes.importance, 0.75);
     expect(changes.title, isNull);
     expect(changes.description, isNull);
@@ -375,9 +382,12 @@ void main() {
 
     (String, String)? opened;
     await tester.pumpWidget(
-      _app(repository, onOpenThought: (_, thought, entry) {
-        opened = (thought, entry);
-      }),
+      _app(
+        repository,
+        onOpenThought: (_, thought, entry) {
+          opened = (thought, entry);
+        },
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text(cluster.title));
@@ -458,19 +468,17 @@ Widget _app(
   ),
 );
 
-Cluster _cluster({
-  String title = 'Weekend plans',
-  double importance = 0.5,
-}) => Cluster(
-  id: 'cluster',
-  userId: 'owner',
-  title: title,
-  description: 'Ideas for Saturday',
-  centroid: [0.5],
-  importance: importance,
-  createdAt: DateTime.utc(2026),
-  updatedAt: DateTime.utc(2026),
-);
+Cluster _cluster({String title = 'Weekend plans', double importance = 0.5}) =>
+    Cluster(
+      id: 'cluster',
+      userId: 'owner',
+      title: title,
+      description: 'Ideas for Saturday',
+      centroid: [0.5],
+      importance: importance,
+      createdAt: DateTime.utc(2026),
+      updatedAt: DateTime.utc(2026),
+    );
 
 class _Repository extends Mock implements ClusterRepository {}
 

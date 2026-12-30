@@ -22,14 +22,21 @@ type Position struct {
 }
 
 type GraphNode struct {
-	ID         uuid.UUID
-	Type       NodeType
-	Title      string
-	Content    string
-	Importance float64
-	ClusterIDs []uuid.UUID
-	Position   Position
-	Pinned     bool
+	ID           uuid.UUID
+	Type         NodeType
+	Title        string
+	Content      string
+	Importance   float64
+	ClusterIDs   []uuid.UUID
+	HasEmbedding bool
+	Position     Position
+	Pinned       bool
+}
+
+type Neighbor struct {
+	SourceID   uuid.UUID
+	TargetID   uuid.UUID
+	Similarity float64
 }
 
 type GraphEdgeType string

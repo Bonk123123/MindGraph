@@ -17,6 +17,7 @@ type Snapshots interface {
 type Sources interface {
 	Nodes(context.Context, uuid.UUID) ([]GraphNode, error)
 	Edges(context.Context, uuid.UUID) ([]GraphEdge, error)
+	Neighbors(context.Context, uuid.UUID, []uuid.UUID) ([]Neighbor, error)
 }
 
 type SnapshotStore interface {
@@ -38,7 +39,6 @@ func UpdatePositions(ctx context.Context, sources Sources, store SnapshotStore, 
 	if err != nil {
 		return Graph{}, fmt.Errorf("load graph edges: %w", err)
 	}
-	layout.place(nodes)
 	previous, err := store.Snapshot(ctx, userID)
 	if err != nil && !errors.Is(err, ErrSnapshotNotFound) {
 		return Graph{}, fmt.Errorf("load graph positions: %w", err)
@@ -47,6 +47,22 @@ func UpdatePositions(ctx context.Context, sources Sources, store SnapshotStore, 
 		return Graph{}, err
 	}
 	graph := Graph{Nodes: nodes, Edges: edges, Layout: layout}
+	placed, pending := graph.placements(previous)
+	var ids []uuid.UUID
+	for _, node := range pending {
+		if node.HasEmbedding {
+			ids = append(ids, node.ID)
+		}
+	}
+	var neighbors []Neighbor
+	if len(ids) > 0 {
+		neighbors, err = sources.Neighbors(ctx, userID, ids)
+		if err != nil {
+			return Graph{}, fmt.Errorf("load graph neighbors: %w", err)
+		}
+	}
+	neighbors = append(neighbors, textNeighbors(nodes, pending)...)
+	layout.place(placed, pending, edges, neighbors)
 	if err := store.Save(ctx, userID, graph); err != nil {
 		return Graph{}, fmt.Errorf("save graph: %w", err)
 	}

@@ -9,6 +9,82 @@ import 'package:mindgraph/features/journal/presentation/entry_list_controller.da
 import 'fake_entry_repository.dart';
 
 void main() {
+  for (final includesInsert in [false, true]) {
+    test(
+      'preserves a creation during a refresh (page includes insert: $includesInsert)',
+      () async {
+        final created = makeEntry('new', status: EntryStatus.pending);
+        final first = makeEntry('first');
+        final second = makeEntry('second');
+        final page = Completer<List<Entry>>();
+        final offsets = <int>[];
+        final repo = FakeEntryRepository()
+          ..onList = (request) {
+            offsets.add(request.offset);
+            return request.offset == 0 ? page.future : Future.value([]);
+          };
+        final controller = EntryListController(
+          JournalEntries(repo),
+          pageSize: 2,
+        );
+        addTearDown(controller.dispose);
+        late EntryListState state;
+        controller.addListener((value) => state = value);
+
+        final loading = controller.refresh();
+        controller.addCreated(created);
+        expect(state.entries, [created]);
+        page.complete(includesInsert ? [created, first] : [first, second]);
+        await loading;
+        expect(state.entries, [created, first, if (!includesInsert) second]);
+        await controller.loadMore();
+        expect(offsets, [0, includesInsert ? 2 : 3]);
+      },
+    );
+  }
+
+  test('a failed read does not block the following entry', () async {
+    final first = makeEntry('one', status: EntryStatus.pending);
+    final second = makeEntry('two', status: EntryStatus.processing);
+    final repo = FakeEntryRepository()
+      ..onList = (_) async {
+        return [first, second];
+      }
+      ..onGet = (id) async {
+        if (id == first.id) throw JournalFailure.unavailable;
+        return second.withStatus(EntryStatus.processed);
+      };
+    final controller = EntryListController(JournalEntries(repo));
+    addTearDown(controller.dispose);
+    await controller.loadMore();
+    await controller.refreshProcessing(isCurrent: () => true);
+    expect(controller.state.entries.map((e) => e.status), [
+      EntryStatus.pending,
+      EntryStatus.processed,
+    ]);
+  });
+
+  test('a pending status read cannot overwrite a newer edit', () async {
+    final original = makeEntry('one', status: EntryStatus.pending);
+    final edited = makeEntry('one', status: EntryStatus.pending, version: 2);
+    final pending = Completer<Entry>();
+    final repo = FakeEntryRepository()
+      ..onList = (_) async {
+        return [original];
+      }
+      ..onGet = (_) => pending.future;
+    final controller = EntryListController(JournalEntries(repo));
+    addTearDown(controller.dispose);
+    late EntryListState state;
+    controller.addListener((value) => state = value);
+    await controller.loadMore();
+    final reading = controller.refreshProcessing(isCurrent: () => true);
+    controller.replaceEntry(edited);
+    pending.complete(original.withStatus(EntryStatus.processed));
+    await reading;
+    expect(state.entries, [edited]);
+  });
+
   test(
     'deduplicates overlap, advances by server count and stops at a short page',
     () async {

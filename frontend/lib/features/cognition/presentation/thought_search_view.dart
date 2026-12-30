@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../shared/presentation/widgets/app_content.dart';
 import '../../../shared/presentation/widgets/app_status.dart';
 import '../domain/thought.dart';
 import 'cognition_controllers.dart';
@@ -41,63 +42,151 @@ class _ThoughtSearchViewState extends State<ThoughtSearchView> {
     final hits = widget.state?.asData?.value;
     return Scaffold(
       appBar: AppBar(title: Text(strings.thoughtSearch)),
-      body: CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.all(16),
-            sliver: SliverToBoxAdapter(child: _buildControls(strings)),
-          ),
-          if (hits != null && hits.isNotEmpty)
-            SliverList.builder(
-              itemCount: hits.length,
-              itemBuilder: (context, index) {
-                final thought = hits[index].thought;
-                return ListTile(
-                  title: Text(thought.title),
-                  subtitle: Text(
-                    thought.content,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final padding = contentPadding(constraints.maxWidth);
+          return CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: padding.copyWith(bottom: 20),
+                sliver: SliverToBoxAdapter(child: _buildControls(strings)),
+              ),
+              if (hits != null && hits.isNotEmpty)
+                SliverPadding(
+                  padding: padding.copyWith(top: 0),
+                  sliver: SliverList.builder(
+                    itemCount: hits.length,
+                    itemBuilder: (context, index) {
+                      final thought = hits[index].thought;
+                      final theme = Theme.of(context);
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: PreviewCard(
+                          title: thought.title,
+                          content: thought.content,
+                          icon: AppIconTile(switch (thought.type) {
+                            ThoughtType.observation =>
+                              Icons.visibility_outlined,
+                            ThoughtType.belief => Icons.balance_rounded,
+                            ThoughtType.question => Icons.help_outline_rounded,
+                            ThoughtType.hypothesis => Icons.science_outlined,
+                            ThoughtType.emotion =>
+                              Icons.favorite_border_rounded,
+                            ThoughtType.idea => Icons.lightbulb_outline_rounded,
+                            ThoughtType.intention => Icons.flag_outlined,
+                          }),
+                          metadata: Wrap(
+                            spacing: 12,
+                            runSpacing: 4,
+                            children: [
+                              Text(
+                                strings.typeLabel(thought.type),
+                                style: theme.textTheme.labelMedium?.copyWith(
+                                  color: theme.colorScheme.primary,
+                                ),
+                              ),
+                              Text(
+                                MaterialLocalizations.of(
+                                  context,
+                                ).formatMediumDate(thought.createdAt.toLocal()),
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                          onTap: () => widget.openEntry(thought.entryId),
+                        ),
+                      );
+                    },
                   ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => widget.openEntry(thought.entryId),
-                );
-              },
-            )
-          else
-            SliverToBoxAdapter(child: _buildStatus(strings)),
-        ],
+                )
+              else
+                SliverPadding(
+                  padding: padding.copyWith(top: 0),
+                  sliver: SliverToBoxAdapter(child: _buildStatus(strings)),
+                ),
+            ],
+          );
+        },
       ),
     );
   }
 
   Widget _buildControls(CognitionStrings strings) {
+    final colors = Theme.of(context).colorScheme;
+    final modes = SegmentedButton<SearchMode>(
+      showSelectedIcon: false,
+      style: SegmentedButton.styleFrom(
+        selectedBackgroundColor: colors.primaryContainer,
+        selectedForegroundColor: colors.onPrimaryContainer,
+        foregroundColor: colors.onSurfaceVariant,
+        side: BorderSide(color: colors.outlineVariant),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+      ),
+      segments: [
+        ButtonSegment(value: SearchMode.hybrid, label: Text(strings.hybrid)),
+        ButtonSegment(value: SearchMode.text, label: Text(strings.textSearch)),
+      ],
+      selected: {_mode},
+      onSelectionChanged: (modes) {
+        setState(() => _mode = modes.single);
+        _search();
+      },
+    );
+    final submit = FilledButton(
+      onPressed: _search,
+      child: Text(strings.search),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
         TextField(
           controller: _query,
-          decoration: InputDecoration(labelText: strings.searchThoughts),
+          decoration: InputDecoration(
+            labelText: strings.searchThoughts,
+            prefixIcon: const Icon(Icons.search_rounded),
+            suffixIcon: ValueListenableBuilder(
+              valueListenable: _query,
+              builder: (context, value, _) => value.text.isEmpty
+                  ? const SizedBox.shrink()
+                  : IconButton(
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).clearButtonTooltip,
+                      icon: const Icon(Icons.clear_rounded),
+                      onPressed: () {
+                        _query.clear();
+                        widget.controller.clear();
+                      },
+                    ),
+            ),
+          ),
           textInputAction: TextInputAction.search,
           onChanged: (_) => widget.controller.clear(),
           onSubmitted: (_) => _search(),
         ),
-        SegmentedButton<SearchMode>(
-          segments: [
-            ButtonSegment(value: SearchMode.hybrid, label: Text(strings.hybrid)),
-            ButtonSegment(
-              value: SearchMode.text,
-              label: Text(strings.textSearch),
-            ),
-          ],
-          selected: {_mode},
-          onSelectionChanged: (modes) {
-            setState(() => _mode = modes.single);
-            _search();
+        LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth < 520 ||
+                MediaQuery.textScalerOf(context).scale(14) > 18) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 12,
+                children: [modes, submit],
+              );
+            }
+            return Row(
+              spacing: 12,
+              children: [
+                Expanded(child: modes),
+                SizedBox(width: 160, child: submit),
+              ],
+            );
           },
         ),
-        FilledButton(onPressed: _search, child: Text(strings.search)),
       ],
     );
   }
@@ -105,7 +194,10 @@ class _ThoughtSearchViewState extends State<ThoughtSearchView> {
   Widget _buildStatus(CognitionStrings strings) {
     final state = widget.state;
     if (state == null) {
-      return AppEmpty(title: strings.searchPrompt);
+      return AppEmpty(
+        title: strings.searchPrompt,
+        icon: Icons.manage_search_rounded,
+      );
     }
     return state.when(
       loading: () => AppLoading(label: strings.searching),
@@ -118,7 +210,8 @@ class _ThoughtSearchViewState extends State<ThoughtSearchView> {
         retryLabel: strings.retry,
         onRetry: _search,
       ),
-      data: (_) => AppEmpty(title: strings.noMatches),
+      data: (_) =>
+          AppEmpty(title: strings.noMatches, icon: Icons.search_off_rounded),
     );
   }
 }

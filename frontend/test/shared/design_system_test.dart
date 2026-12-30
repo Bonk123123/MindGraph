@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindgraph/app/app.dart';
+import 'package:mindgraph/app/di/identity_providers.dart';
+import '../features/identity/fakes.dart';
 import 'package:mindgraph/app/theme/app_theme.dart';
 import 'package:mindgraph/shared/presentation/widgets/app_form.dart';
 import 'package:mindgraph/shared/presentation/widgets/app_status.dart';
@@ -58,7 +60,14 @@ void main() {
     );
     addTearDown(dispatcher.clearPlatformBrightnessTestValue);
     addTearDown(dispatcher.clearAccessibilityFeaturesTestValue);
-    await tester.pumpWidget(const ProviderScope(child: MindGraphApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionStoreProvider.overrideWithValue(MemorySessionStore()),
+        ],
+        child: const MindGraphApp(),
+      ),
+    );
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold));
     expect(Theme.of(context).brightness, Brightness.dark);
@@ -69,21 +78,29 @@ void main() {
     );
   });
 
-  testWidgets('the mounted app reacts to platform appearance changes', (
+  testWidgets('the app stays dark and reacts to motion preferences', (
     tester,
   ) async {
     final dispatcher = tester.platformDispatcher;
     dispatcher.platformBrightnessTestValue = Brightness.light;
-    dispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures();
+    dispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures();
     addTearDown(dispatcher.clearPlatformBrightnessTestValue);
     addTearDown(dispatcher.clearAccessibilityFeaturesTestValue);
 
-    await tester.pumpWidget(const ProviderScope(child: MindGraphApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionStoreProvider.overrideWithValue(MemorySessionStore()),
+        ],
+        child: const MindGraphApp(),
+      ),
+    );
     await tester.pumpAndSettle();
     ThemeData currentTheme() => Theme.of(tester.element(find.byType(Scaffold)));
 
-    expect(currentTheme().brightness, Brightness.light);
-    expect(currentTheme().splashFactory, AppTheme.light.splashFactory);
+    expect(currentTheme().brightness, Brightness.dark);
+    expect(currentTheme().splashFactory, AppTheme.dark.splashFactory);
 
     dispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
       disableAnimations: true,
@@ -94,7 +111,8 @@ void main() {
     expect(reducedTheme.brightness, Brightness.dark);
     expect(reducedTheme.splashFactory, NoSplash.splashFactory);
 
-    dispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures();
+    dispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures();
     await tester.pumpAndSettle();
     expect(currentTheme().brightness, Brightness.dark);
     expect(currentTheme().splashFactory, AppTheme.dark.splashFactory);

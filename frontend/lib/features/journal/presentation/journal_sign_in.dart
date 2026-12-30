@@ -72,7 +72,10 @@ class _JournalSignInState extends ConsumerState<JournalSignIn> {
               readOnly: submitting,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
-              decoration: InputDecoration(labelText: strings.email),
+              decoration: InputDecoration(
+                labelText: strings.email,
+                prefixIcon: const Icon(Icons.mail_outline_rounded),
+              ),
             ),
             const SizedBox(height: AppSpacing.medium),
             TextField(
@@ -80,7 +83,10 @@ class _JournalSignInState extends ConsumerState<JournalSignIn> {
               readOnly: submitting,
               obscureText: true,
               onSubmitted: submitting ? null : (_) => _signIn(),
-              decoration: InputDecoration(labelText: strings.password),
+              decoration: InputDecoration(
+                labelText: strings.password,
+                prefixIcon: const Icon(Icons.lock_outline_rounded),
+              ),
             ),
             if (failure != null)
               Semantics(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindgraph/app/app.dart';
+import 'package:mindgraph/app/di/app_providers.dart';
 import 'package:mindgraph/app/di/cognition_providers.dart';
 import 'package:mindgraph/app/di/identity_providers.dart';
 import 'package:mindgraph/core/errors/failure.dart';
@@ -52,17 +53,24 @@ void main() {
     await tester.pumpAndSettle();
 
     final result = find.widgetWithText(ListTile, 'Title');
-    await tester.scrollUntilVisible(
-      result,
-      30,
-      scrollable: find.byWidgetPredicate(
-        (widget) =>
-            widget is Scrollable && widget.axisDirection == AxisDirection.down,
-      ),
+    final scrollable = find.byWidgetPredicate(
+      (widget) =>
+          widget is Scrollable && widget.axisDirection == AxisDirection.down,
     );
+    await tester.scrollUntilVisible(result, 30, scrollable: scrollable);
     await tester.pumpAndSettle();
     await tester.tap(result.hitTestable());
     expect(openedEntries, [thoughtJson['entry_id']]);
+    final clear = find.byTooltip('Clear text');
+    await tester.scrollUntilVisible(clear, -30, scrollable: scrollable);
+    await tester.pumpAndSettle();
+    await tester.tap(clear);
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      isEmpty,
+    );
+    expect(result, findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -159,7 +167,9 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text(labels.searchThoughts));
+      ProviderScope.containerOf(
+        tester.element(find.byType(MindGraphApp)),
+      ).read(routerProvider).go('/thoughts/search');
       await tester.pumpAndSettle();
       final signInFields = find.byType(TextFormField);
       await tester.enterText(signInFields.at(0), 'reader@example.test');
@@ -206,10 +216,9 @@ void main() {
 
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(labels.openEntry));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextFormField), ' empty-entry ');
-      await tester.tap(find.widgetWithText(FilledButton, labels.open));
+      ProviderScope.containerOf(
+        tester.element(find.byType(MindGraphApp)),
+      ).read(routerProvider).go('/entries/empty-entry/thoughts');
       await tester.pumpAndSettle();
       expect(find.text(labels.entryTitle), findsOneWidget);
       expect(find.text(labels.emptyEntry), findsOneWidget);

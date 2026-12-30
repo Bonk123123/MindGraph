@@ -38,6 +38,10 @@ final class JournalStrings {
   String get loading => _text('Loading…', 'Загрузка…');
   String get saving => _text('Saving…', 'Сохранение…');
   String get empty => _text('No entries', 'Нет записей');
+  String get emptyHint => _text(
+    'Write your first entry on the mind map.',
+    'Напишите первую запись на карте мыслей.',
+  );
   String get signedOut =>
       _text('Sign in to view your journal', 'Войдите, чтобы открыть дневник');
 

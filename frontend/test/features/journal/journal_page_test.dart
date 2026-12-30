@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindgraph/app/app.dart';
+import 'package:mindgraph/app/di/app_providers.dart';
 import 'package:mindgraph/app/di/identity_providers.dart';
 import 'package:mindgraph/app/di/journal_providers.dart';
 import 'package:mindgraph/features/identity/domain/session_tokens.dart';
@@ -15,21 +16,77 @@ import 'package:mindgraph/l10n/app_localizations.dart';
 import '../identity/fakes.dart';
 import 'fake_entry_repository.dart';
 
-Widget journalApp(FakeEntryRepository repository, {Locale? locale}) =>
-    ProviderScope(
-      overrides: [
-        journalSessionIdProvider.overrideWithValue(Object()),
-        journalRepositoryProvider.overrideWith((ref) => repository),
-      ],
-      child: MaterialApp(
-        locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const JournalPage(),
-      ),
-    );
+Widget journalApp(
+  FakeEntryRepository repository, {
+  Locale? locale,
+  Widget home = const JournalPage(),
+}) => ProviderScope(
+  overrides: [
+    journalSessionIdProvider.overrideWithValue(Object()),
+    journalRepositoryProvider.overrideWith((ref) => repository),
+  ],
+  child: MaterialApp(
+    locale: locale,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: home,
+  ),
+);
 
 void main() {
+  testWidgets(
+    'the embedded journal observes only unfinished entries while visible',
+    (tester) async {
+      final pending = makeEntry('pending', status: EntryStatus.pending);
+      final complete = makeEntry('complete');
+      final reads = <String>[];
+      final delayed = Completer<Entry>();
+      final repo = FakeEntryRepository()
+        ..onList = (_) async {
+          return [pending, complete];
+        }
+        ..onGet = (id) {
+          reads.add(id);
+          return reads.length == 1
+              ? delayed.future
+              : Future.value(pending.withStatus(EntryStatus.processed));
+        };
+      final active = ValueNotifier(true);
+      addTearDown(active.dispose);
+      await tester.pumpWidget(
+        journalApp(
+          repo,
+          home: ValueListenableBuilder<bool>(
+            valueListenable: active,
+            builder: (context, visible, _) =>
+                JournalPage(embedded: true, active: visible),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(AppBar), findsNothing);
+      expect(find.byType(FloatingActionButton), findsNothing);
+      expect(find.text('Pending'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      expect(reads, [pending.id]);
+
+      active.value = false;
+      await tester.pump();
+      delayed.complete(pending.withStatus(EntryStatus.processed));
+      await tester.pump(const Duration(seconds: 4));
+      expect(reads, [pending.id]);
+      expect(find.text('Pending'), findsOneWidget);
+
+      active.value = true;
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.text('Processed'), findsNWidgets(2));
+      await tester.pump(const Duration(seconds: 4));
+      expect(reads, [pending.id, pending.id]);
+    },
+  );
+
   testWidgets('signs in from the journal and returns home', (tester) async {
     var listRequests = 0;
     var signInAttempts = 0;
@@ -65,7 +122,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Journal'));
+    ProviderScope.containerOf(
+      tester.element(find.byType(MindGraphApp)),
+    ).read(routerProvider).go('/journal');
     await tester.pumpAndSettle();
     expect(find.text('Sign in to view your journal'), findsOneWidget);
     expect(listRequests, 0);
@@ -96,7 +155,7 @@ void main() {
     expect(listRequests, 1);
     expect(find.text('No entries'), findsOneWidget);
 
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.text('Map'));
     await tester.pumpAndSettle();
     expect(find.text('MindGraph'), findsOneWidget);
   });
@@ -181,69 +240,70 @@ void main() {
     expect(requests, [(limit: 50, offset: 0), (limit: 50, offset: 50)]);
   });
 
-  testWidgets('keeps the draft after failure, then creates, edits and deletes', (
-    tester,
-  ) async {
-    var createAttempts = 0;
-    var deleteAttempts = 0;
-    Entry? stored;
-    final repo = FakeEntryRepository()
-      ..onList = (_) async {
-        return [if (stored case final Entry entry) entry];
-      }
-      ..onCreate = (content) async {
-        if (++createAttempts == 1) throw JournalFailure.unavailable;
-        final entry = makeEntry('one', content: content.value);
-        stored = entry;
-        return entry;
-      }
-      ..onGet = (_) async {
-        return stored!;
-      }
-      ..onUpdate = (id, content) async {
-        final entry = makeEntry(id, content: content.value, version: 2);
-        stored = entry;
-        return entry;
-      }
-      ..onDelete = (_) async {
-        deleteAttempts++;
-        stored = null;
-      };
+  testWidgets(
+    'keeps the draft after failure, then creates, edits and deletes',
+    (tester) async {
+      var createAttempts = 0;
+      var deleteAttempts = 0;
+      Entry? stored;
+      final repo = FakeEntryRepository()
+        ..onList = (_) async {
+          return [if (stored case final Entry entry) entry];
+        }
+        ..onCreate = (content) async {
+          if (++createAttempts == 1) throw JournalFailure.unavailable;
+          final entry = makeEntry('one', content: content.value);
+          stored = entry;
+          return entry;
+        }
+        ..onGet = (_) async {
+          return stored!;
+        }
+        ..onUpdate = (id, content) async {
+          final entry = makeEntry(id, content: content.value, version: 2);
+          stored = entry;
+          return entry;
+        }
+        ..onDelete = (_) async {
+          deleteAttempts++;
+          stored = null;
+        };
 
-    await tester.pumpWidget(journalApp(repo));
-    await tester.pumpAndSettle();
-    expect(find.text('No entries'), findsOneWidget);
-    await tester.tap(find.byTooltip('New entry'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'Draft');
-    await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
-    expect(find.text('The journal request failed.'), findsOneWidget);
-    expect(find.text('Draft'), findsOneWidget);
+      await tester.pumpWidget(journalApp(repo));
+      await tester.pumpAndSettle();
+      expect(find.text('No entries'), findsOneWidget);
+      await tester.tap(find.byTooltip('New entry'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Draft');
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('The journal request failed.'), findsOneWidget);
+      expect(find.text('Draft'), findsOneWidget);
 
-    await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
-    expect(find.text('Draft'), findsOneWidget);
-    await tester.tap(find.byTooltip('Edit entry'));
-    await tester.pumpAndSettle();
-    expect(find.text('Draft'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'Edited');
-    await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
-    expect(find.text('Edited'), findsOneWidget);
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Draft'), findsOneWidget);
+      await tester.tap(find.byTooltip('Edit entry'));
+      await tester.pumpAndSettle();
+      expect(find.text('Draft'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'Edited');
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Edited'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Delete'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancel'));
-    await tester.pumpAndSettle();
-    expect(deleteAttempts, 0);
-    await tester.tap(find.byTooltip('Delete'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
-    await tester.pumpAndSettle();
-    expect(deleteAttempts, 1);
-    expect(find.text('No entries'), findsOneWidget);
-  });
+      await tester.tap(find.byTooltip('Delete'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(deleteAttempts, 0);
+      await tester.tap(find.byTooltip('Delete'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.pumpAndSettle();
+      expect(deleteAttempts, 1);
+      expect(find.text('No entries'), findsOneWidget);
+    },
+  );
 
   for (final rootNavigator in [false, true]) {
     final navigatorName = rootNavigator ? 'root' : 'nested';

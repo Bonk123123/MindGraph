@@ -50,7 +50,7 @@ func (h *ExtractThoughtsHandler) Execute(ctx context.Context, job *jobdomain.Pro
 	}
 	thoughts := make([]*thought.Thought, 0, len(extracted))
 	for index, item := range extracted {
-		span, err := valueobject.LocateSource(entry.Content, item.SourceText, entry.Version)
+		span, err := valueobject.LocateExtractedSource(entry.Content, item.SourceText, entry.Version)
 		if err != nil {
 			return fmt.Errorf("thought %d: %w", index+1, err)
 		}

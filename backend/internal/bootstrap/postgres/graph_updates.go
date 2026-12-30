@@ -80,6 +80,7 @@ func needsLayout(snapshot graphapp.Graph, err error, layout graphapp.Layout) boo
 
 func graphLayout(cfg config.Graph) graphapp.Layout {
 	return graphapp.Layout{
+		Version:     graphapp.SemanticLayoutVersion,
 		NodeSpacing: cfg.NodeSpacing, GroupGap: *cfg.GroupGap, RowWidth: cfg.RowWidth, PositionJitter: cfg.PositionJitter,
 	}
 }

@@ -22,7 +22,8 @@ class ThoughtEditor extends StatefulWidget {
     String title,
     String content,
     ThoughtType type,
-  ) onCreate;
+  )
+  onCreate;
   final Future<void> Function(ThoughtChanges changes) onUpdate;
 
   @override
@@ -99,6 +100,7 @@ class _ThoughtEditorState extends State<ThoughtEditor> {
       child: AlertDialog(
         title: Text(creating ? strings.addThought : strings.editThought),
         scrollable: true,
+        constraints: const BoxConstraints(maxWidth: 540),
         content: Form(
           key: _form,
           child: Column(
@@ -111,10 +113,11 @@ class _ThoughtEditorState extends State<ThoughtEditor> {
                   widget.source.text,
                   onSelectionChanged: (selection, _) {
                     if (SourceSpan.fromSelection(
-                      widget.source,
-                      selection.start,
-                      selection.end,
-                    ) != null) {
+                          widget.source,
+                          selection.start,
+                          selection.end,
+                        ) !=
+                        null) {
                       setState(() {
                         _selection = selection;
                         if (_error == _EditorValidation.missingSelection) {
@@ -152,7 +155,10 @@ class _ThoughtEditorState extends State<ThoughtEditor> {
               TextFormField(
                 controller: _title,
                 enabled: !_saving,
-                decoration: InputDecoration(labelText: strings.title),
+                decoration: InputDecoration(
+                  labelText: strings.title,
+                  prefixIcon: const Icon(Icons.title_rounded),
+                ),
                 validator: (value) => validThoughtText(value ?? '', 200)
                     ? null
                     : strings.invalidTitle,
@@ -169,7 +175,12 @@ class _ThoughtEditorState extends State<ThoughtEditor> {
               ),
               DropdownButtonFormField<ThoughtType>(
                 initialValue: _type,
-                decoration: InputDecoration(labelText: strings.type),
+                isExpanded: true,
+                borderRadius: BorderRadius.circular(14),
+                decoration: InputDecoration(
+                  labelText: strings.type,
+                  prefixIcon: const Icon(Icons.category_outlined),
+                ),
                 items: [
                   for (final type in ThoughtType.values)
                     DropdownMenuItem(
@@ -183,7 +194,10 @@ class _ThoughtEditorState extends State<ThoughtEditor> {
                 TextFormField(
                   controller: _importance,
                   enabled: !_saving,
-                  decoration: InputDecoration(labelText: strings.importance),
+                  decoration: InputDecoration(
+                    labelText: strings.importance,
+                    prefixIcon: const Icon(Icons.star_outline_rounded),
+                  ),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),

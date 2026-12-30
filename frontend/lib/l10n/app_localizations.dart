@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -104,17 +101,119 @@ abstract class AppLocalizations {
   /// **'MindGraph'**
   String get appTitle;
 
-  /// No description provided for @counterLabel.
+  /// No description provided for @signIn.
   ///
   /// In en, this message translates to:
-  /// **'You have pushed the button this many times:'**
-  String get counterLabel;
+  /// **'Sign in'**
+  String get signIn;
 
-  /// No description provided for @increment.
+  /// No description provided for @register.
   ///
   /// In en, this message translates to:
-  /// **'Increment'**
-  String get increment;
+  /// **'Register'**
+  String get register;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// No description provided for @invalidUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a username of 1–80 characters.'**
+  String get invalidUsername;
+
+  /// No description provided for @invalidRegistrationPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters and at most 72 UTF-8 bytes.'**
+  String get invalidRegistrationPassword;
+
+  /// No description provided for @duplicateEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered.'**
+  String get duplicateEmail;
+
+  /// No description provided for @registrationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not register. Try again.'**
+  String get registrationFailed;
+
+  /// No description provided for @signOutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete sign-out.'**
+  String get signOutFailed;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loading;
+
+  /// No description provided for @openThought.
+  ///
+  /// In en, this message translates to:
+  /// **'Open thought'**
+  String get openThought;
+
+  /// No description provided for @openCluster.
+  ///
+  /// In en, this message translates to:
+  /// **'Open cluster'**
+  String get openCluster;
+
+  /// No description provided for @mapTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapTab;
+
+  /// No description provided for @entriesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get entriesTab;
+
+  /// No description provided for @draftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s on your mind?'**
+  String get draftHint;
+
+  /// No description provided for @sendEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Send entry'**
+  String get sendEntry;
+
+  /// No description provided for @processingEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing your entry…'**
+  String get processingEntry;
+
+  /// No description provided for @savedEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry saved'**
+  String get savedEntry;
+
+  /// No description provided for @checkCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email and password.'**
+  String get checkCredentials;
 }
 
 class _AppLocalizationsDelegate

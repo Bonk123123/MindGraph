@@ -127,9 +127,7 @@ void main() {
     });
   }
 
-  testWidgets('hides a raced excerpt on a fresh installation', (
-    tester,
-  ) async {
+  testWidgets('hides a raced excerpt on a fresh installation', (tester) async {
     final racedThought = {
       ...thoughtJson,
       'origin': 'manual',
@@ -205,10 +203,7 @@ void main() {
     void expectSafeExcerpts() {
       expect(savedCard, findsOneWidget);
       expect(validCard, findsOneWidget);
-      expect(
-        find.descendant(of: savedCard, matching: highlight),
-        findsNothing,
-      );
+      expect(find.descendant(of: savedCard, matching: highlight), findsNothing);
       expect(
         find.descendant(of: validCard, matching: highlight),
         findsOneWidget,
@@ -232,6 +227,7 @@ void main() {
       matching: find.text('Review'),
     );
     await tester.ensureVisible(review);
+    await tester.pumpAndSettle();
     await tester.tap(review);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Rejected'));
@@ -254,7 +250,11 @@ void main() {
       return switch (path) {
         '/entries/e' => {...sourceJson, 'status': status},
         '/entries/e/thoughts' =>
-          manualThoughts ? [{...thoughtJson, 'origin': 'manual'}] : [],
+          manualThoughts
+              ? [
+                  {...thoughtJson, 'origin': 'manual'},
+                ]
+              : [],
         _ => fail('Unexpected request: $method $path'),
       };
     });
@@ -334,48 +334,49 @@ void main() {
     expect(find.text('😀', findRichText: true), findsOneWidget);
   });
 
-  testWidgets('refreshes failed extraction and displays the extracted thought', (
-    tester,
-  ) async {
-    var status = 'failed';
-    final repo = repository((method, path, {body}) async {
-      expect(method, HttpMethod.get);
-      return switch (path) {
-        '/entries/e' => {...sourceJson, 'status': status},
-        '/entries/e/thoughts' => status == 'processed' ? [thoughtJson] : [],
-        _ => fail('Unexpected request: $method $path'),
-      };
-    });
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [cognitionRepositoryProvider.overrideWithValue(repo)],
-        child: MaterialApp(
-          localizationsDelegates: const [CognitionStrings.delegate],
-          home: EntryThoughtsPage(entryId: 'e', openSearch: () {}),
+  testWidgets(
+    'refreshes failed extraction and displays the extracted thought',
+    (tester) async {
+      var status = 'failed';
+      final repo = repository((method, path, {body}) async {
+        expect(method, HttpMethod.get);
+        return switch (path) {
+          '/entries/e' => {...sourceJson, 'status': status},
+          '/entries/e/thoughts' => status == 'processed' ? [thoughtJson] : [],
+          _ => fail('Unexpected request: $method $path'),
+        };
+      });
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [cognitionRepositoryProvider.overrideWithValue(repo)],
+          child: MaterialApp(
+            localizationsDelegates: const [CognitionStrings.delegate],
+            home: EntryThoughtsPage(entryId: 'e', openSearch: () {}),
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    final failed = find.text('Thought extraction failed');
-    final refresh = find.widgetWithText(OutlinedButton, 'Refresh thoughts');
-    expect(failed, findsOneWidget);
-    expect(find.text('No thoughts for this entry'), findsNothing);
+      final failed = find.text('Thought extraction failed');
+      final refresh = find.widgetWithText(OutlinedButton, 'Refresh thoughts');
+      expect(failed, findsOneWidget);
+      expect(find.text('No thoughts for this entry'), findsNothing);
 
-    status = 'processing';
-    await tester.tap(refresh);
-    await tester.pumpAndSettle();
-    expect(failed, findsNothing);
-    expect(refresh, findsNothing);
-    expect(find.text('Thought extraction is in progress'), findsOneWidget);
+      status = 'processing';
+      await tester.tap(refresh);
+      await tester.pumpAndSettle();
+      expect(failed, findsNothing);
+      expect(refresh, findsNothing);
+      expect(find.text('Thought extraction is in progress'), findsOneWidget);
 
-    status = 'processed';
-    await tester.tap(find.byTooltip('Refresh thoughts'));
-    await tester.pumpAndSettle();
-    expect(find.text('Thought extraction is in progress'), findsNothing);
-    expect(find.text('Extracted thoughts'), findsOneWidget);
-    expect(find.widgetWithText(Card, 'Title'), findsOneWidget);
-  });
+      status = 'processed';
+      await tester.tap(find.byTooltip('Refresh thoughts'));
+      await tester.pumpAndSettle();
+      expect(find.text('Thought extraction is in progress'), findsNothing);
+      expect(find.text('Extracted thoughts'), findsOneWidget);
+      expect(find.widgetWithText(Card, 'Title'), findsOneWidget);
+    },
+  );
 
   testWidgets('creates from an emoji selection and patches only the edit', (
     tester,
@@ -570,7 +571,10 @@ void main() {
         tester.widget<TextFormField>(fields.at(0)).controller!.text,
         'Revised title',
       );
-      expect(tester.widget<TextFormField>(fields.at(2)).controller!.text, '0.5');
+      expect(
+        tester.widget<TextFormField>(fields.at(2)).controller!.text,
+        '0.5',
+      );
       expect(patches, [
         {'title': 'Revised title', 'importance': 0.5},
       ]);

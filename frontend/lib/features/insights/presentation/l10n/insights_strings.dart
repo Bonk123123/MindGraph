@@ -31,6 +31,7 @@ final class InsightsStrings {
       _text('Clusters unavailable', 'Кластеры недоступны');
   String get membersUnavailable =>
       _text('Thoughts unavailable', 'Мысли недоступны');
+  String get refresh => _text('Refresh', 'Обновить');
   String get retry => _text('Retry', 'Повторить');
   String get edit => _text('Edit cluster', 'Изменить кластер');
   String get title => _text('Title', 'Название');

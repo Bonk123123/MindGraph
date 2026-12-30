@@ -1,6 +1,23 @@
 {
   "@@locale": "en",
   "appTitle": "MindGraph",
-  "counterLabel": "You have pushed the button this many times:",
-  "increment": "Increment"
+  "signIn": "Sign in",
+  "register": "Register",
+  "signOut": "Sign out",
+  "username": "Username",
+  "invalidUsername": "Enter a username of 1–80 characters.",
+  "invalidRegistrationPassword": "Use at least 8 characters and at most 72 UTF-8 bytes.",
+  "duplicateEmail": "This email is already registered.",
+  "registrationFailed": "Could not register. Try again.",
+  "signOutFailed": "Could not complete sign-out.",
+  "loading": "Loading…",
+  "openThought": "Open thought",
+  "openCluster": "Open cluster",
+  "mapTab": "Map",
+  "entriesTab": "Entries",
+  "draftHint": "What’s on your mind?",
+  "sendEntry": "Send entry",
+  "processingEntry": "Processing your entry…",
+  "savedEntry": "Entry saved",
+  "checkCredentials": "Check your email and password."
 }

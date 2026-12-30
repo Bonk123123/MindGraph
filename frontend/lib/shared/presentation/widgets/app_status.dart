@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../design_system/app_spacing.dart';
+import 'app_content.dart';
 
 class AppLoading extends StatelessWidget {
   const AppLoading({required this.label, super.key});
@@ -20,15 +21,26 @@ class AppLoading extends StatelessWidget {
 }
 
 class AppEmpty extends StatelessWidget {
-  const AppEmpty({required this.title, this.message, this.action, super.key});
+  const AppEmpty({
+    required this.title,
+    this.message,
+    this.action,
+    this.icon,
+    super.key,
+  });
 
   final String title;
   final String? message;
   final Widget? action;
+  final IconData? icon;
 
   @override
-  Widget build(BuildContext context) =>
-      _StatusContent(title: title, message: message, action: action);
+  Widget build(BuildContext context) => _StatusContent(
+    title: title,
+    message: message,
+    action: action,
+    leading: icon == null ? null : AppIconTile(icon!),
+  );
 }
 
 class AppError extends StatelessWidget {
@@ -47,7 +59,7 @@ class AppError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _StatusContent(
-    leading: Icon(
+    leading: AppIconTile(
       Icons.error_outline,
       color: Theme.of(context).colorScheme.error,
     ),

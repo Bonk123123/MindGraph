@@ -59,13 +59,19 @@ class _ClusterEditorState extends State<ClusterEditor> {
     final strings = widget.strings;
     return AlertDialog(
       scrollable: true,
+      constraints: const BoxConstraints(maxWidth: 540),
       title: Text(strings.edit),
       content: Column(
         mainAxisSize: MainAxisSize.min,
+        spacing: 16,
         children: [
           TextField(
             controller: _title,
-            decoration: InputDecoration(labelText: strings.title),
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: strings.title,
+              prefixIcon: const Icon(Icons.title_rounded),
+            ),
           ),
           TextField(
             controller: _description,
@@ -75,7 +81,10 @@ class _ClusterEditorState extends State<ClusterEditor> {
           ),
           TextField(
             controller: _importance,
-            decoration: InputDecoration(labelText: strings.importance),
+            decoration: InputDecoration(
+              labelText: strings.importance,
+              prefixIcon: const Icon(Icons.star_outline_rounded),
+            ),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
           ),
           if (_error case final error?)

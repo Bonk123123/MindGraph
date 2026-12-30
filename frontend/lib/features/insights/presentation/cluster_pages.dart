@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../app/di/insights_providers.dart';
 import '../../../shared/presentation/design_system/app_spacing.dart';
+import '../../../shared/presentation/widgets/app_content.dart';
 import '../../../shared/presentation/widgets/app_status.dart';
 import '../../../shared/presentation/widgets/confirm_destructive_action.dart';
 import '../application/cluster_failure.dart';
@@ -22,7 +23,8 @@ class ClusterListPage extends ConsumerWidget {
       _onOpenCluster = null;
 
   const ClusterListPage.routed({
-    required void Function(BuildContext context, String clusterId) onOpenCluster,
+    required void Function(BuildContext context, String clusterId)
+    onOpenCluster,
     super.key,
   }) : _onOpenCluster = onOpenCluster,
        _onOpenThought = null;
@@ -46,9 +48,9 @@ class ClusterListPage extends ConsumerWidget {
               title: Text(strings.clusters),
               actions: [
                 IconButton(
-                  tooltip: strings.retry,
+                  tooltip: strings.refresh,
                   onPressed: clusters.isLoading ? null : reload,
-                  icon: const Icon(Icons.refresh),
+                  icon: const Icon(Icons.refresh_rounded),
                 ),
               ],
             ),
@@ -57,30 +59,44 @@ class ClusterListPage extends ConsumerWidget {
               loading: () => AppLoading(label: strings.loading),
               error: (error, _) => _readError(strings, error, reload),
               data: (items) => items.isEmpty
-                  ? AppEmpty(title: strings.empty)
-                  : ListView.builder(
-                      itemCount: items.length,
-                      itemBuilder: (context, index) {
-                        final cluster = items[index];
-                        return ListTile(
-                          title: Text(cluster.title),
-                          subtitle: Text(
-                            cluster.description,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+                  ? AppEmpty(
+                      title: strings.empty,
+                      icon: Icons.workspaces_outline,
+                    )
+                  : LayoutBuilder(
+                      builder: (context, constraints) {
+                        final columns = constraints.maxWidth >= 800 ? 2 : 1;
+                        return ListView.builder(
+                          padding: contentPadding(
+                            constraints.maxWidth,
+                            maxWidth: 1000,
                           ),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () {
-                            final openCluster = _onOpenCluster;
-                            if (openCluster != null) {
-                              openCluster(context, cluster.id);
-                              return;
-                            }
-                            Navigator.of(context).push<void>(
-                              MaterialPageRoute(
-                                builder: (_) => ClusterDetailPage(
-                                  clusterId: cluster.id,
-                                  onOpenThought: _onOpenThought!,
+                          itemCount: (items.length / columns).ceil(),
+                          itemBuilder: (context, row) {
+                            final start = row * columns;
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: IntrinsicHeight(
+                                child: Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  spacing: 16,
+                                  children: [
+                                    for (
+                                      var i = start;
+                                      i < start + columns;
+                                      i++
+                                    )
+                                      Expanded(
+                                        child: i >= items.length
+                                            ? const SizedBox.shrink()
+                                            : _ClusterCard(
+                                                cluster: items[i],
+                                                onTap: () =>
+                                                    _open(context, items[i].id),
+                                              ),
+                                      ),
+                                  ],
                                 ),
                               ),
                             );
@@ -92,6 +108,129 @@ class ClusterListPage extends ConsumerWidget {
           );
         },
       ),
+    );
+  }
+
+  void _open(BuildContext context, String id) {
+    final openCluster = _onOpenCluster;
+    if (openCluster != null) {
+      openCluster(context, id);
+      return;
+    }
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) =>
+            ClusterDetailPage(clusterId: id, onOpenThought: _onOpenThought!),
+      ),
+    );
+  }
+}
+
+class _ClusterCard extends StatelessWidget {
+  const _ClusterCard({required this.cluster, required this.onTap});
+
+  final Cluster cluster;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        hoverColor: colors.primary.withValues(alpha: 0.07),
+        focusColor: colors.primary.withValues(alpha: 0.12),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 12,
+            children: [
+              Row(
+                spacing: 12,
+                children: [
+                  const AppIconTile(Icons.workspaces_outline),
+                  Expanded(
+                    child: Text(
+                      cluster.title,
+                      style: theme.textTheme.titleMedium,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: colors.onSurfaceVariant,
+                  ),
+                ],
+              ),
+              Expanded(
+                child: Text(
+                  cluster.description,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              _Importance(value: cluster.importance),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Importance extends StatelessWidget {
+  const _Importance({required this.value});
+
+  final double value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final percent = NumberFormat.decimalPercentPattern(
+      locale: locale,
+      decimalDigits: 1,
+    ).format(value);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                InsightsStrings.of(context).importance,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+            ),
+            Text(
+              percent,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: colors.primary,
+              ),
+            ),
+          ],
+        ),
+        ExcludeSemantics(
+          child: LinearProgressIndicator(
+            value: value,
+            minHeight: 5,
+            borderRadius: BorderRadius.circular(5),
+            backgroundColor: colors.surfaceContainerHighest,
+            color: colors.primary,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -123,11 +262,11 @@ class ClusterDetailPage extends ConsumerWidget {
                 title: Text(strings.cluster),
                 actions: [
                   IconButton(
-                    tooltip: strings.retry,
+                    tooltip: strings.refresh,
                     onPressed: state.mutating || state.members.isLoading
                         ? null
                         : controller.reload,
-                    icon: const Icon(Icons.refresh),
+                    icon: const Icon(Icons.refresh_rounded),
                   ),
                 ],
               ),
@@ -166,100 +305,154 @@ class _ClusterDetailContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = InsightsStrings.of(context);
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final importance = NumberFormat.decimalPercentPattern(
-      locale: locale,
-      decimalDigits: 1,
-    ).format(cluster.importance);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final canMutate = !state.mutating && !state.members.isLoading;
     final members = state.members.valueOrNull ?? const <ClusterMembership>[];
-    return ListView.builder(
-      itemCount: members.isEmpty ? 2 : members.length + 1,
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          return Padding(
-            padding: const EdgeInsets.all(AppSpacing.large),
-            child: Column(
+    return LayoutBuilder(
+      builder: (context, constraints) => ListView.builder(
+        padding: contentPadding(constraints.maxWidth),
+        itemCount: members.isEmpty ? 2 : members.length + 1,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: AppSpacing.medium,
               children: [
-                Text(
-                  cluster.title,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                Text(cluster.description),
-                Text('${strings.importance} · $importance'),
-                Wrap(
-                  spacing: AppSpacing.small,
-                  runSpacing: AppSpacing.small,
-                  children: [
-                    OutlinedButton(
-                      onPressed: canMutate
-                          ? () => _edit(context, strings)
-                          : null,
-                      child: Text(strings.edit),
-                    ),
-                    TextButton(
-                      onPressed: canMutate
-                          ? () => _delete(context, strings)
-                          : null,
-                      child: Text(strings.delete),
-                    ),
-                  ],
-                ),
-                if (state.mutating)
-                  LinearProgressIndicator(semanticsLabel: strings.loading),
-                if (state.mutationFailure case final failure?)
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      failure == ClusterFailure.rejected
-                          ? strings.rejected
-                          : strings.writeUnavailable,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 16,
+                      children: [
+                        Row(
+                          spacing: 12,
+                          children: [
+                            const AppIconTile(Icons.workspaces_outline),
+                            Expanded(
+                              child: Text(
+                                cluster.title,
+                                style: theme.textTheme.headlineSmall,
+                              ),
+                            ),
+                          ],
+                        ),
+                        Text(
+                          cluster.description,
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                        _Importance(value: cluster.importance),
+                        Wrap(
+                          spacing: AppSpacing.small,
+                          runSpacing: AppSpacing.small,
+                          children: [
+                            OutlinedButton.icon(
+                              icon: const Icon(Icons.edit_outlined, size: 18),
+                              onPressed: canMutate
+                                  ? () => _edit(context, strings)
+                                  : null,
+                              label: Text(strings.edit),
+                            ),
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                foregroundColor: colors.error,
+                              ),
+                              onPressed: canMutate
+                                  ? () => _delete(context, strings)
+                                  : null,
+                              child: Text(strings.delete),
+                            ),
+                          ],
+                        ),
+                        if (state.mutating)
+                          LinearProgressIndicator(
+                            semanticsLabel: strings.loading,
+                          ),
+                        if (state.mutationFailure case final failure?)
+                          Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              failure == ClusterFailure.rejected
+                                  ? strings.rejected
+                                  : strings.writeUnavailable,
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                Text(
-                  strings.members,
-                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8, bottom: 12),
+                  child: Row(
+                    spacing: 10,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          strings.members,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ),
+                      if (state.members.hasValue)
+                        Text(
+                          '${members.length}',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: colors.tertiary,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ],
+            );
+          }
+          if (members.isEmpty) {
+            return state.members.when(
+              loading: () => AppLoading(label: strings.loading),
+              error: (_, _) => AppError(
+                title: strings.membersUnavailable,
+                retryLabel: strings.retry,
+                onRetry: controller.reload,
+              ),
+              data: (_) => AppEmpty(
+                title: strings.noMembers,
+                icon: Icons.lightbulb_outline_rounded,
+              ),
+            );
+          }
+          final member = members[index - 1];
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: PreviewCard(
+              title: member.title,
+              content: member.content,
+              icon: AppIconTile(
+                Icons.lightbulb_outline_rounded,
+                color: colors.tertiary,
+              ),
+              onTap: state.mutating
+                  ? null
+                  : () => onOpenThought(
+                      context,
+                      member.thoughtId,
+                      member.entryId,
+                    ),
+              trailing: IconButton(
+                tooltip: strings.remove,
+                icon: const Icon(Icons.link_off_rounded),
+                onPressed: canMutate
+                    ? () => _remove(context, strings, member)
+                    : null,
+              ),
             ),
           );
-        }
-        if (members.isEmpty) {
-          return state.members.when(
-            loading: () => AppLoading(label: strings.loading),
-            error: (_, _) => AppError(
-              title: strings.membersUnavailable,
-              retryLabel: strings.retry,
-              onRetry: controller.reload,
-            ),
-            data: (_) => AppEmpty(title: strings.noMembers),
-          );
-        }
-        final member = members[index - 1];
-        return ListTile(
-          title: Text(member.title),
-          subtitle: Text(
-            member.content,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          onTap: state.mutating
-              ? null
-              : () => onOpenThought(context, member.thoughtId, member.entryId),
-          trailing: IconButton(
-            tooltip: strings.remove,
-            icon: const Icon(Icons.link_off),
-            onPressed: canMutate
-                ? () => _remove(context, strings, member)
-                : null,
-          ),
-        );
-      },
+        },
+      ),
     );
   }
 

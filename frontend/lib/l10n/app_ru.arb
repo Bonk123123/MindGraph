@@ -1,6 +1,23 @@
 {
   "@@locale": "ru",
   "appTitle": "MindGraph",
-  "counterLabel": "Количество нажатий:",
-  "increment": "Увеличить"
+  "signIn": "Войти",
+  "register": "Зарегистрироваться",
+  "signOut": "Выйти",
+  "username": "Имя пользователя",
+  "invalidUsername": "Введите имя длиной от 1 до 80 символов.",
+  "invalidRegistrationPassword": "Введите не менее 8 символов и не более 72 байт в UTF-8.",
+  "duplicateEmail": "Этот адрес уже зарегистрирован.",
+  "registrationFailed": "Не удалось зарегистрироваться. Повторите попытку.",
+  "signOutFailed": "Не удалось завершить выход.",
+  "loading": "Загрузка…",
+  "openThought": "Открыть мысль",
+  "openCluster": "Открыть кластер",
+  "mapTab": "Карта",
+  "entriesTab": "Записи",
+  "draftHint": "О чём вы думаете?",
+  "sendEntry": "Отправить запись",
+  "processingEntry": "Обрабатываем запись…",
+  "savedEntry": "Запись сохранена",
+  "checkCredentials": "Проверьте почту и пароль."
 }

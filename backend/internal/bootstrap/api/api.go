@@ -4,17 +4,22 @@ import (
 	"context"
 	"errors"
 	"log"
+	"log/slog"
 	"net"
 	"net/http"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"MindGraph/internal/bootstrap/config"
+	"MindGraph/internal/bootstrap/worker"
 	"MindGraph/internal/platform/postgres"
 )
 
 func Run(ctx context.Context) error {
 	cfg := config.LoadAPI()
+	if cfg.RunWorker && cfg.DatabaseURL == "" {
+		return errors.New("DATABASE_URL is required when RUN_WORKER=true")
+	}
 	var db *pgxpool.Pool
 	if cfg.DatabaseURL != "" {
 		connectCtx, cancel := context.WithTimeout(ctx, config.DatabaseConnectTimeout)
@@ -42,6 +47,18 @@ func Run(ctx context.Context) error {
 		return err
 	}
 	log.Printf("MindGraph API listening on http://%s", listener.Addr())
+	if cfg.RunWorker {
+		workerCtx, stopWorker := context.WithCancel(ctx)
+		workerDone := make(chan struct{})
+		go func() {
+			defer close(workerDone)
+			worker.RunQueue(workerCtx, db, slog.Default())
+		}()
+		defer func() {
+			stopWorker()
+			<-workerDone
+		}()
+	}
 	done := make(chan error, 1)
 	go func() { done <- server.Serve(listener) }()
 

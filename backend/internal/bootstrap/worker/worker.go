@@ -44,11 +44,12 @@ func Run(ctx context.Context) error {
 	}
 	defer db.Close()
 
-	runQueue(ctx, db, slog.Default())
+	RunQueue(ctx, db, slog.Default())
 	return nil
 }
 
-func runQueue(ctx context.Context, db *pgxpool.Pool, logger *slog.Logger) {
+// RunQueue uses the caller's pool and waits for active jobs before returning.
+func RunQueue(ctx context.Context, db *pgxpool.Pool, logger *slog.Logger) {
 	jobs := processingpostgres.NewJobRepository(db)
 	var active atomic.Int32
 	var pending sync.WaitGroup

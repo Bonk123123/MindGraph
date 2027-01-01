@@ -19,6 +19,7 @@ const (
 type API struct {
 	DatabaseURL string
 	Addr        string
+	RunWorker   bool
 }
 
 func LoadAPI() API {
@@ -26,7 +27,7 @@ func LoadAPI() API {
 	if addr == "" {
 		addr = "127.0.0.1:8080"
 	}
-	return API{DatabaseURL: DatabaseURL(), Addr: addr}
+	return API{DatabaseURL: DatabaseURL(), Addr: addr, RunWorker: os.Getenv("RUN_WORKER") == "true"}
 }
 
 func DatabaseURL() string { return os.Getenv("DATABASE_URL") }

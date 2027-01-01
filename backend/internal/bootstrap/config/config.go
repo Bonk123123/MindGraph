@@ -13,6 +13,7 @@ const (
 
 	ProviderOllama = "ollama"
 	ProviderOpenAI = "openai"
+	ProviderGemini = "gemini"
 )
 
 type API struct {
@@ -31,3 +32,5 @@ func LoadAPI() API {
 func DatabaseURL() string { return os.Getenv("DATABASE_URL") }
 
 func OpenAIAPIKey() string { return strings.TrimSpace(os.Getenv("OPENAI_API_KEY")) }
+
+func GeminiAPIKey() string { return strings.TrimSpace(os.Getenv("GEMINI_API_KEY")) }

@@ -22,8 +22,9 @@ import (
 	processingworker "MindGraph/internal/modules/thinking/delivery/jobs"
 	jobdomain "MindGraph/internal/modules/thinking/domain/job"
 	"MindGraph/internal/modules/thinking/infrastructure/extraction"
-	semanticopenai "MindGraph/internal/modules/thinking/infrastructure/openai"
 	processingpostgres "MindGraph/internal/modules/thinking/infrastructure/postgres"
+	platformgemini "MindGraph/internal/platform/gemini"
+	"MindGraph/internal/platform/model"
 	platformollama "MindGraph/internal/platform/ollama"
 	platformopenai "MindGraph/internal/platform/openai"
 	"MindGraph/internal/platform/postgres"
@@ -129,28 +130,33 @@ func newWorker(db *pgxpool.Pool, jobs *processingpostgres.JobRepository, cfg con
 }
 
 func newThoughtServices(cfg config.Analysis) (port.ThoughtAnalyzer, service.ClusterAnalyzer, semantic.Embedder, error) {
-	if cfg.Provider == config.ProviderOpenAI {
-		apiKey := config.OpenAIAPIKey()
-		if apiKey == "" {
-			return nil, nil, nil, errors.New("OPENAI_API_KEY is required for the OpenAI analyzer")
-		}
-		client := platformopenai.NewClient(apiKey)
-		generator := platformopenai.NewJSONGenerator(client, cfg.OpenAIModel)
-		return extraction.NewThoughtAnalyzer(generator, extraction.OpenAIPrompt(), cfg.MaxThoughts, cfg.ExtractionMaxTokens),
-			clustering.NewAnalyzer(generator, cfg.ClusterMaxTokens),
-			semanticopenai.NewEmbedder(client, cfg.OpenAIEmbeddingModel), nil
-	}
-	generator, err := platformollama.NewJSONGenerator(cfg.OllamaBaseURL, cfg.OllamaModel, platformollama.GenerationSettings{
-		Temperature: *cfg.OllamaTemperature,
-		Think:       *cfg.OllamaThink,
-	})
-	if err != nil {
-		return nil, nil, nil, err
-	}
 	embedder, err := models.NewEmbedder(cfg)
 	if err != nil {
 		return nil, nil, nil, err
 	}
-	return extraction.NewThoughtAnalyzer(generator, extraction.OllamaPrompt(), cfg.MaxThoughts, cfg.ExtractionMaxTokens),
+	var generator model.JSONGenerator
+	prompt := extraction.StructuredPrompt()
+	switch cfg.Provider {
+	case config.ProviderGemini:
+		client, err := platformgemini.NewClient(config.GeminiAPIKey())
+		if err != nil {
+			return nil, nil, nil, err
+		}
+		generator = platformgemini.NewJSONGenerator(client, cfg.GeminiModel)
+	case config.ProviderOpenAI:
+		generator = platformopenai.NewJSONGenerator(platformopenai.NewClient(config.OpenAIAPIKey()), cfg.OpenAIModel)
+	case config.ProviderOllama:
+		prompt = extraction.OllamaPrompt()
+		generator, err = platformollama.NewJSONGenerator(cfg.OllamaBaseURL, cfg.OllamaModel, platformollama.GenerationSettings{
+			Temperature: *cfg.OllamaTemperature,
+			Think:       *cfg.OllamaThink,
+		})
+		if err != nil {
+			return nil, nil, nil, err
+		}
+	default:
+		return nil, nil, nil, errors.New("unknown analysis provider")
+	}
+	return extraction.NewThoughtAnalyzer(generator, prompt, cfg.MaxThoughts, cfg.ExtractionMaxTokens),
 		clustering.NewAnalyzer(generator, cfg.ClusterMaxTokens), embedder, nil
 }

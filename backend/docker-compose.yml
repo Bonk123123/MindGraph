@@ -25,6 +25,7 @@ services:
       - ./migrations/012_sync_entry_processing_status.sql:/docker-entrypoint-initdb.d/012_sync_entry_processing_status.sql:ro
       - ./migrations/013_create_runtime_configs.sql:/docker-entrypoint-initdb.d/013_create_runtime_configs.sql:ro
       - ./migrations/014_add_graph_position_jitter.sql:/docker-entrypoint-initdb.d/014_add_graph_position_jitter.sql:ro
+      - ./migrations/015_use_gemini.sql:/docker-entrypoint-initdb.d/015_use_gemini.sql:ro
 
 volumes:
   postgres-data:

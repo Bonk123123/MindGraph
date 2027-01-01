@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"math"
 	"net/url"
+	"regexp"
 	"strings"
 
 	"github.com/jackc/pgx/v5"
@@ -58,6 +59,8 @@ type Worker struct {
 
 type Analysis struct {
 	Provider             string   `json:"provider"`
+	GeminiModel          string   `json:"gemini_model"`
+	GeminiEmbeddingModel string   `json:"gemini_embedding_model"`
 	OllamaBaseURL        string   `json:"ollama_base_url"`
 	OllamaModel          string   `json:"ollama_model"`
 	OllamaEmbeddingModel string   `json:"ollama_embedding_model"`
@@ -138,14 +141,7 @@ func (c Runtime) validate() error {
 		return fmt.Errorf("invalid worker parameters")
 	}
 	a := c.Analysis
-	endpoint, err := url.Parse(a.OllamaBaseURL)
-	if (a.Provider != ProviderOpenAI && a.Provider != ProviderOllama) ||
-		err != nil || (endpoint.Scheme != "http" && endpoint.Scheme != "https") || endpoint.Hostname() == "" ||
-		endpoint.User != nil || endpoint.RawQuery != "" || endpoint.Fragment != "" ||
-		strings.TrimSpace(a.OllamaModel) == "" || strings.TrimSpace(a.OllamaEmbeddingModel) == "" ||
-		strings.TrimSpace(a.OpenAIModel) == "" || strings.TrimSpace(a.OpenAIEmbeddingModel) == "" ||
-		a.MaxThoughts < 1 || a.ExtractionMaxTokens < 1 || a.ClusterMaxTokens < 1 ||
-		a.OllamaTemperature == nil || *a.OllamaTemperature < 0 || *a.OllamaTemperature > 2 || a.OllamaThink == nil {
+	if a.MaxThoughts < 1 || a.ExtractionMaxTokens < 1 || a.ClusterMaxTokens < 1 || !a.validProvider() {
 		return fmt.Errorf("invalid analysis parameters")
 	}
 	if c.Sessions.AccessTTLSeconds < 1 || c.Sessions.RefreshTTLSeconds < c.Sessions.AccessTTLSeconds ||
@@ -153,6 +149,25 @@ func (c Runtime) validate() error {
 		return fmt.Errorf("invalid session lifetimes")
 	}
 	return nil
+}
+
+var geminiModelID = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9._-]*$`)
+
+func (a Analysis) validProvider() bool {
+	switch a.Provider {
+	case ProviderGemini:
+		return geminiModelID.MatchString(a.GeminiModel) && geminiModelID.MatchString(a.GeminiEmbeddingModel)
+	case ProviderOpenAI:
+		return strings.TrimSpace(a.OpenAIModel) != "" && strings.TrimSpace(a.OpenAIEmbeddingModel) != ""
+	case ProviderOllama:
+		endpoint, err := url.Parse(a.OllamaBaseURL)
+		return err == nil && (endpoint.Scheme == "http" || endpoint.Scheme == "https") && endpoint.Hostname() != "" &&
+			endpoint.User == nil && endpoint.RawQuery == "" && endpoint.Fragment == "" &&
+			strings.TrimSpace(a.OllamaModel) != "" && strings.TrimSpace(a.OllamaEmbeddingModel) != "" &&
+			a.OllamaTemperature != nil && *a.OllamaTemperature >= 0 && *a.OllamaTemperature <= 2 && a.OllamaThink != nil
+	default:
+		return false
+	}
 }
 
 func similarity(value *float64) bool {
